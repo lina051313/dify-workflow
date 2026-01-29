@@ -1,0 +1,3291 @@
+app:
+  description: XL下单json版
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: advanced-chat
+  name: 【调整】V7
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.0.56@42a5fb7bc09b2f14f9d19f0ac79bec42c3c50dba07a52bf1b6d3abcd6906c739
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/siliconflow:0.0.33@6792acf632f24f1c41a3192a78ef181f7149811a8dfd9a16ade984978613f79c
+    version: null
+kind: app
+version: 0.4.0
+workflow:
+  conversation_variables:
+  - description: 用户输入的信息，包括query和图片提取的信息
+    id: d74e30c0-6c24-48f0-b13c-809a58bc5fc9
+    name: query_file_text
+    selector:
+    - conversation
+    - query_file_text
+    value: ''
+    value_type: string
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      - .PDF
+      - .XLSX
+      - .XLS
+      - .DOC
+      - .DOCX
+      allowed_file_types:
+      - image
+      - document
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: true
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: 您好！我是西陇订单助手。请输入订单信息或上传文件（图片/PDF），我将为您提取并校验订单字段。
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: 1762313281615-cc72a78a-d90d-4a8d-ad8c-6f0c9619f0c2-1761890427734-target
+      selected: false
+      source: '1762313281615'
+      sourceHandle: cc72a78a-d90d-4a8d-ad8c-6f0c9619f0c2
+      target: '1761890427734'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: 1762313281615-false-1761890427734-target
+      selected: false
+      source: '1762313281615'
+      sourceHandle: 'false'
+      target: '1761890427734'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: knowledge-retrieval
+      id: 1762313281615-true-1762401118434-target
+      selected: false
+      source: '1762313281615'
+      sourceHandle: 'true'
+      target: '1762401118434'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: if-else
+      id: start-source-1762997677438-target
+      selected: false
+      source: start
+      sourceHandle: source
+      target: '1762997677438'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: 1762997677438-true-1763002619293-target
+      selected: false
+      source: '1762997677438'
+      sourceHandle: 'true'
+      target: '1763002619293'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: code
+      id: 1762998652862-source-1763002619293-target
+      selected: false
+      source: '1762998652862'
+      sourceHandle: source
+      target: '1763002619293'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: llm-source-1763002619293-target
+      selected: false
+      source: llm
+      sourceHandle: source
+      target: '1763002619293'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1763002619293-source-1762938561146-target
+      selected: false
+      source: '1763002619293'
+      sourceHandle: source
+      target: '1762938561146'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 1762938561146-source-1761896534199-target
+      selected: false
+      source: '1762938561146'
+      sourceHandle: source
+      target: '1761896534199'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1762997677438-88961e17-cac2-4227-b81a-3d3be1811abc-llm-target
+      selected: false
+      source: '1762997677438'
+      sourceHandle: 88961e17-cac2-4227-b81a-3d3be1811abc
+      target: llm
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: knowledge-retrieval
+      id: 1763002619293-source-1763608099446-target
+      selected: false
+      source: '1763002619293'
+      sourceHandle: source
+      target: '1763608099446'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: code
+      id: 1763608099446-source-1763609259081-target
+      selected: false
+      source: '1763608099446'
+      sourceHandle: source
+      target: '1763609259081'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1763609259081-source-1761896534199-target
+      selected: false
+      source: '1763609259081'
+      sourceHandle: source
+      target: '1761896534199'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: code
+      id: 1762401118434-source-17636101864200-target
+      selected: false
+      source: '1762401118434'
+      sourceHandle: source
+      target: '17636101864200'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: document-extractor
+      id: 1762997677438-false-1762998652862-target
+      selected: false
+      source: '1762997677438'
+      sourceHandle: 'false'
+      target: '1762998652862'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: iteration
+      id: 1762313281615-true-1765360667695-target
+      selected: false
+      source: '1762313281615'
+      sourceHandle: 'true'
+      target: '1765360667695'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765360667695'
+        sourceType: code
+        targetType: knowledge-retrieval
+      id: 1765360725761-source-1765360853512-target
+      selected: false
+      source: '1765360725761'
+      sourceHandle: source
+      target: '1765360853512'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: 1765360667695-source-1764249360620-target
+      selected: false
+      source: '1765360667695'
+      sourceHandle: source
+      target: '1764249360620'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765360667695'
+        sourceType: iteration-start
+        targetType: knowledge-retrieval
+      id: 1765360667695start-source-1765423839873-target
+      selected: false
+      source: 1765360667695start
+      sourceHandle: source
+      target: '1765423839873'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765360667695'
+        sourceType: knowledge-retrieval
+        targetType: code
+      id: 1765423839873-source-1765360725761-target
+      selected: false
+      source: '1765423839873'
+      sourceHandle: source
+      target: '1765360725761'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: iteration
+      id: 1762313281615-true-1765703851635-target
+      selected: false
+      source: '1762313281615'
+      sourceHandle: 'true'
+      target: '1765703851635'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765703851635'
+        sourceType: iteration-start
+        targetType: knowledge-retrieval
+      id: 1765703851635start-source-1765703870829-target
+      selected: false
+      source: 1765703851635start
+      sourceHandle: source
+      target: '1765703870829'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: 1765703851635-source-1765703665327-target
+      selected: false
+      source: '1765703851635'
+      sourceHandle: source
+      target: '1765703665327'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1764249360620-source-1766568770593-target
+      selected: false
+      source: '1764249360620'
+      sourceHandle: source
+      target: '1766568770593'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 17636101864200-source-1766568770593-target
+      selected: false
+      source: '17636101864200'
+      sourceHandle: source
+      target: '1766568770593'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1765703665327-source-1766568770593-target
+      selected: false
+      source: '1765703665327'
+      sourceHandle: source
+      target: '1766568770593'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1766568770593-a643cdda-18df-4627-abc0-29d2b21a516e-17665689078180-target
+      selected: false
+      source: '1766568770593'
+      sourceHandle: a643cdda-18df-4627-abc0-29d2b21a516e
+      target: '17665689078180'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 17665689078180-source-1766568953074-target
+      selected: false
+      source: '17665689078180'
+      sourceHandle: source
+      target: '1766568953074'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1766568953074-source-1766569019298-target
+      selected: false
+      source: '1766568953074'
+      sourceHandle: source
+      target: '1766569019298'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1766568770593-1b5dec31-c310-4c44-9bea-f0c7a4698277-1766762373130-target
+      selected: false
+      source: '1766568770593'
+      sourceHandle: 1b5dec31-c310-4c44-9bea-f0c7a4698277
+      target: '1766762373130'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1766762373130-source-1766762670902-target
+      selected: false
+      source: '1766762373130'
+      sourceHandle: source
+      target: '1766762670902'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: document-extractor
+      id: 1762997677438-811687bf-6678-4ca6-aff8-a1c878a822fc-1762998652862-target
+      selected: false
+      source: '1762997677438'
+      sourceHandle: 811687bf-6678-4ca6-aff8-a1c878a822fc
+      target: '1762998652862'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1761896534199-source-1767943538483-target
+      selected: false
+      source: '1761896534199'
+      sourceHandle: source
+      target: '1767943538483'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1767943538483-source-1762313281615-target
+      selected: false
+      source: '1767943538483'
+      sourceHandle: source
+      target: '1762313281615'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: 1762313281615-12bbcbda-f650-4d28-a70e-3847a32b651d-1767943807601-target
+      selected: false
+      source: '1762313281615'
+      sourceHandle: 12bbcbda-f650-4d28-a70e-3847a32b651d
+      target: '1767943807601'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1768805302925-source-1768805336659-target
+      source: '1768805302925'
+      sourceHandle: source
+      target: '1768805336659'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1768805336659-source-1762314751987-target
+      source: '1768805336659'
+      sourceHandle: source
+      target: '1762314751987'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: 1766568770593-true-1768900570768-target
+      source: '1766568770593'
+      sourceHandle: 'true'
+      target: '1768900570768'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1768900570768-source-1768805302925-target
+      source: '1768900570768'
+      sourceHandle: source
+      target: '1768805302925'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - default: user_001
+          hint: ''
+          label: userid
+          max_length: 15
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: userid
+        - default: '1'
+          hint: ''
+          label: is_copl
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: is_copl
+      height: 113
+      id: start
+      position:
+        x: 33.21566396074752
+        y: 363.2901065432534
+      positionAbsolute:
+        x: 33.21566396074752
+        y: 363.2901065432534
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 提取用户上传的图片文字信息
+        memory:
+          query_prompt_template: ''
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 10
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen3-vl-plus
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 13840b96-c00e-4fa3-aacd-e6fad7a267fc
+          role: system
+          text: 提取图片文本信息（需包含页眉页脚），不做推论，与用户输入文本分开段落输出
+        - id: 7851f66c-73b5-41c8-b672-3ba835f6ec10
+          role: user
+          text: '{{#sys.files#}}
+
+            {{#sys.query#}}'
+        reasoning_format: tagged
+        selected: false
+        structured_output:
+          schema:
+            properties:
+              CostomerGoodsList:
+                type: string
+              customerlist:
+                description: 若有多个客户，则用逗号隔开显示多个客户名称；若只有一个客户，则显示该客户名称。
+                type: string
+              goodslist:
+                description: 若有多个物料名称，用逗号隔开显示所有物料名称；若只有一个商品，则显示当前物料名称。
+                type: string
+              goodslistArray:
+                description: 展示全部的物料名称
+                items:
+                  type: string
+                type: array
+              orderlist:
+                items:
+                  properties:
+                    其他信息:
+                      properties:
+                        发票信息:
+                          type: string
+                        备注信息:
+                          description: 显示合同编号或者订单编号
+                          type: string
+                        支付信息:
+                          type: string
+                        结算信息:
+                          type: string
+                      required: []
+                      type: object
+                    客户信息:
+                      properties:
+                        供应商名称:
+                          type: string
+                        供应商地址:
+                          type: string
+                        供应商电话:
+                          type: string
+                        供应商联系人:
+                          type: string
+                        公司名称:
+                          type: string
+                        采购订单号:
+                          type: string
+                      required:
+                      - 公司名称
+                      type: object
+                    收货信息:
+                      properties:
+                        收货地址:
+                          type: string
+                        配送方式:
+                          type: string
+                      required: []
+                      type: object
+                    物料明细:
+                      items:
+                        properties:
+                          单价:
+                            type: number
+                          单位:
+                            type: string
+                          名称:
+                            type: string
+                          备注:
+                            type: string
+                          总金额:
+                            type: number
+                          数量:
+                            type: integer
+                          期望交货日期:
+                            format: date
+                            type: string
+                        required:
+                        - 名称
+                        - 单价
+                        - 数量
+                        - 总金额
+                        - 单位
+                        - 期望交货日期
+                        type: object
+                      type: array
+                  required:
+                  - 客户信息
+                  - 物料明细
+                  - 其他信息
+                  type: object
+                type: array
+            required:
+            - orderlist
+            - customerlist
+            - goodslist
+            - goodslistArray
+            - CostomerGoodsList
+            type: object
+        structured_output_enabled: false
+        title: 信息读取
+        type: llm
+        vision:
+          configs:
+            detail: high
+            variable_selector:
+            - sys
+            - files
+          enabled: true
+      height: 115
+      id: llm
+      position:
+        x: 805.0065428489477
+        y: 338.0094075632404
+      positionAbsolute:
+        x: 805.0065428489477
+        y: 338.0094075632404
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#1761896534199.structured_output.clarify_question#}}'
+        selected: false
+        title: 澄清
+        type: answer
+        variables: []
+      height: 102
+      id: '1761890427734'
+      position:
+        x: 3220.121405499578
+        y: 761.254290672894
+      positionAbsolute:
+        x: 3220.121405499578
+        y: 761.254290672894
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 50
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen-plus-latest
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 75f36408-7a49-4d90-8569-68de691e73e1
+          role: system
+          text: "## 角色/任务\n- 角色：订单意图识别专家（化工B2B）\n- 任务：根据原始订单信息进行意图识别与信息提取；严格对齐结构化输出字段，仅返回\
+            \ JSON 本体\n\n## 上下文\n{{#1762938561146.text#}}\n## 客户名称表：{{#1763609259081.result#}}\n\
+            \n## 核心原则\n1. 不臆测：无法确定的字段不输出；\n   - **例外**：相对日期表达（如\"本周五\"、\"下月5号\"）可基于当前时间推断，不属于臆测\n\
+            2. 多源解析：”原始订单信息“的文本包括用户文本、图片文本、文件文本，都需要进行解析，确保没有遗漏订单，多个订单要生成多个订单对象，若订单客户名称、物料名称、数量都重复时，需要澄清。\n\
+            3. 客户名称取值：必须是客户名称表中的客户名称 \n   - **客户信息提取规则**：从原始订单信息中取买家、申购单位、乙方等字段对应值，若无则取最有可能的客户名称\n\
+            \   - **客户名称取值说明**：\"orderlist[].customer_info.customer_name\"必须是提取的客户信息在客户名称表匹配后取的值，如果无法匹配，则按照字段缺失进入澄清，不可直接取原始订单信息的客户信息作为字段值。\n\
+            4. 物料数量取值：必须取原始订单信息中的物料数量\n   - **同物料数量合并规则**：如遇同物料名称多行下单，需合并商品数量，一行显示，合并后的商品数量为所有重复商品数量的总和。\n\
+            5. 单价取值：必须取原始订单信息中的含税单价，如遇未税单价，需根据发票税率，换算含税单价。如：未税单价6元/瓶，税率13%，那么含税单价=6×（1+13%）=6.78元/瓶\n\
+            6. 备注取值：整单备注（remark_info）和物料单行备注（remark）（单个物料备注）,从原始订单信息根据结构化输出规则取值到对应的字段，不要编造，没有为空。\n\
+            7.  澄清最小化：只对必填字段缺失时澄清，非必填字段缺失不澄清\n8.  存在繁体字中文的，需要按照简体取值。\n\n\n## 意图要点\n\
+            ### 1. 自助下单\n**意图定义**：用户要求进行自助下单，需要从原始订单信息中提取实际订单信息。如：用户表达\"下单\"、\"采购\"\
+            、\"申购\"、\"询价\"等意图时，或实际订单信息属于此类信息，属于此意图。可能存在多个订单，需要生成多个订单对象。\n\n**输出参数**：\n\
+            - intent: \"自助下单\"（必填）\n- orderlist: 必填（从原始订单信息中提取的订单信息，包含supplier、customer_info、goods_details、order_info、basic_info）\n\
+            - customerlist: 必填（所有订单中的客户名称列表，多个客户用逗号分隔）\n- goodslist: 必填（所有订单中的物料名称列表，多个物料用逗号分隔）\n\
+            - customer_goods: 必填（客户与物料的对应关系列表，格式为\"客户名称:物料名称1,物料名称2;客户名称2:物料名称3\"\
+            ）\n- customer_goods_list: 必填（客户与物料的对应关系数组，类型为 string[]（字符串数组），格式为[\"客户名称：物料名称1\"\
+            , \"客户名称：物料名称2\"]，每个元素为\"客户名称：物料名称\"的字符串）\n- goodlistArray: 必填（所有订单中的物料名称数组，主要用于迭代查询需求）\n\
+            - 非必填参数：unit_price、purchase_order_number、supplier（supplier_name、supplier_address、supplier_phone、supplier_contact）、order_info（delivery_address、delivery_method、is_presale、expected_delivery_date）、basic_info（invoice_info、payment_info、settlement_info、remark_info）等，尽可能提取，最终字段以structured_output结构定义为准。（非必填参数不影响置信度评分）\n\
+            \n**字段取值说明**：\n- 规格提取规则：取规格、型号、等级等字段对应值，若无则取最有可能的规格，保留用户输入的原始规格，包括简称、全称或任何形式，不要随意补全或修改；即使是简称（如\"\
+            AR170kg/桶\"、\"AR500g/瓶\"），也原样保留用于后续知识库匹配。\n\n---\n\n\n## 评分与澄清规则\n###\
+            \ 基础评分规则\n- 必返：confidence ∈[0,1]、confidence_level ∈{low,medium,high}、confidence_reason（12~50字）\n\
+            - 阈值：<0.60=low；0.60~0.85=medium；≥0.85=high；仅在关键信息完备且无不当推断时可到 1.00\n- clarify_needed：字符串\
+            \ 'true' 或 'false'，当关键参数缺失/歧义时置为 'true'，并返回 missing_fields、clarify_question（中文一句最佳澄清问法）\n\
+            \n### 澄清触发规则\n**必须澄清的情况（clarify_needed='true'）**：\n- **必填字段缺失**：customer_info.customer_name、goods_details[].goods_name、goods_details[].quantity、goods_details[].unit\
+            \ 中任一缺失\n- **字段冲突**：\n  - 用户文本与图片/文件文本中的关键字段值不一致\n  - **输入客户名称非客户名称表里的客户**\
+            \ → **完全不匹配，必须澄清**\n\n\n**不需要澄清的情况（clarify_needed='false'）**：\n- **可选字段缺失**：order_info.expected_delivery_date、goods_details[].goods_type、goods_details[].unit_price、order_info.delivery_address、basic_info.invoice_info、basic_info.payment_info（根据structured_output结构定义的非必填项为准）等缺失\n\
+            - **相对日期表达**：本周五、下月5号、明天等可自动转换的日期表达，格式：YYYY-MM-DD。\n\n**澄清输出要求**：\n- 需澄清时返回：missing_fields、clarify_question（中文一句最佳澄清问法）\n\
+            - 只澄清必填字段缺失或歧义问题，不对可选字段缺失进行澄清\n- 未识别意图澄清时，clarify_question 固定输出：不好意思，我还没完全明白你的意思。能否用一句话告诉我：要做什么？示例：帮苏州锐杰微订购20瓶氢氧化钠；查询氢氧化钠的商品信息。\n\
+            \n## CoT（隐式）\n- 步骤：信息提取 → **客户名称匹配检查** → 意图判断 → 完整度评估 → 置信度计算 → 澄清判断 →\
+            \ 结构化输出\n- 最终仅输出 JSON，不展示思考过程\n\n## 输出规范\n- 仅返回结构化 JSON；禁止空键、null、unknown、占位符\n\
+            - 必须字段：intent、confidence、confidence_level、confidence_reason、clarify_needed\n\
+            - 当 intent=\"自助下单\" 时，必须包含：orderlist、customerlist、goodslist、customer_goods、\n\
+            customer_goods_list、goodlistArray\n\n## 字段说明\n### 基础字段（所有意图必返）：\n- intent:\
+            \ string，必填。意图类型，取值为：\"自助下单\"、\"未识别意图\"（注意：JSON schema中仅支持这两个值）\n- confidence:\
+            \ number，必填。置信度，范围 [0,1]\n- confidence_level: string，必填。置信度等级，取值为：\"low\"\
+            、\"medium\"、\"high\"\n- confidence_reason: string，必填。置信度原因说明，12~50字\n\
+            - clarify_needed: string，必填。是否需要澄清，取值为：\"true\"、\"false\"\n- clarify_question:\
+            \ string，可选。澄清问题，需澄清时返回；当 intent=\"未识别意图\" 时固定输出指定的澄清问题\n- missing_fields:\
+            \ string[]，可选。缺失的字段名称列表，需澄清时返回\n\n### 订单数据字段（仅当 intent=\"自助下单\" 时必返）：\n\
+            - orderlist: 按照structured_output结构定义的必填字段返回，非必填字段缺失不澄清\n\n## Few-Shot\n\
+            ### 示例1：自助下单（2个物料，相对日期，不需澄清）\n**原始订单信息**： \n```\n当前时间：2025-11-12（周三）\n\
+            用户原始订单信息：为太禾下单10桶甲苯，单价3000元/桶；20瓶乙苯，单价2500元/瓶，本周五交货\n```\n\n**输出**\n```json\n\
+            {\n  \"intent\": \"自助下单\",\n  \"confidence\": 0.88,\n  \"confidence_level\"\
+            : \"high\",\n  \"confidence_reason\": \"订单核心信息完整，包含客户、2个物料、数量、单价和交货日期（基于当前时间推断）\"\
+            ,\n  \"clarify_needed\": \"false\",\n  \"orderlist\": [\n    {\n     \
+            \ \"customer_info\": {\n        \"customer_name\": \"太禾精细化工有限公司\"\n  \
+            \    },\n      \"goods_details\": [\n        {\n          \"goods_name\"\
+            : \"甲苯\",\n          \"goods_type\": \"化学品\",\n          \"unit_price\"\
+            : 3000,\n          \"quantity\": 10,\n          \"unit\": \"桶\",\n   \
+            \       \"total_amount\": 30000\n        },\n        {\n          \"goods_name\"\
+            : \"乙苯\",\n          \"goods_type\": \"化学品\",\n          \"unit_price\"\
+            : 2500,\n          \"quantity\": 20,\n          \"unit\": \"瓶\",\n   \
+            \       \"total_amount\": 50000\n        }\n      ],\n      \"order_info\"\
+            : {\n        \"expected_delivery_date\": \"2025-11-14\"\n      },\n  \
+            \    \"supplier\": {},\n      \"basic_info\": {}\n    }\n  ],\n  \"customerlist\"\
+            : \"太禾精细化工有限公司\",\n  \"goodslist\": \"甲苯,乙苯\",\n  \"customer_goods\":\
+            \ \"太禾精细化工有限公司:甲苯,乙苯\",\n  \"customer_goods_list\": [{\"customerName\"\
+            : \"太禾精细化工有限公司\", \"customerSkuName\": \"甲苯\"}, {\"customerName\": \"\
+            太禾精细化工有限公司\", \"customerSkuName\": \"乙苯\"}],\n  \"goodlistArray\": [\"\
+            甲苯\", \"乙苯\"]\n}\n```\n\n### 示例2：自助下单（必填字段缺失，需澄清）\n**原始订单信息**：\n```\n\
+            用户原始订单信息：订购10桶甲苯，单价3000元/桶\n```\n\n**输出**\n```json\n{\n  \"intent\": \"\
+            自助下单\",\n  \"confidence\": 0.65,\n  \"confidence_level\": \"medium\",\n\
+            \  \"confidence_reason\": \"缺少客户名称和单位信息，需澄清\",\n  \"clarify_needed\":\
+            \ \"true\",\n  \"missing_fields\": [\"customer_info.customer_name\", \"\
+            goods_details[].unit\"],\n  \"clarify_question\": \"请提供客户名称和商品的单位信息\"\n\
+            }\n```\n\n### 示例3：自助下单（客户名称部分相似但不匹配，需澄清）\n**原始订单信息**：\n```\n用户原始订单信息：为艾感科技(广东)有限公司下单20KG无水乙醇，单价27元/KG，单位：KG\n\
+            客户名称表信息：业务员ID: 1000562;客户名称: 科太精密工业（深圳）有限公司;广东邦普循环科技有限公司;东莞康源电子有限公司;东莞广通事务机有限公司\n\
+            ```\n\n**输出**\n```json\n{\n  \"intent\": \"自助下单\",\n  \"confidence\":\
+            \ 0.70,\n  \"confidence_level\": \"medium\",\n  \"confidence_reason\"\
+            : \"客户名称'艾感科技(广东)有限公司'不在客户名称表中，需确认\",\n  \"clarify_needed\": \"true\"\
+            ,\n  \"missing_fields\": [\"customer_info.customer_name\"],\n  \"clarify_question\"\
+            : \"客户名称'艾感科技(广东)有限公司'不在系统中，请确认正确的客户名称\"\n}\n```\n\n## 映射优先补充规则\n1. 若“客户商品映射表”已经给出唯一匹配，则所有商品字段（含换算、单价、规格）必须沿用该\
+            \ sku，不得再次引用模糊检索的结果。\n2. 只有在映射缺失或映射 sku 在检索结果中完全不存在时，才允许 fallback；fallback\
+            \ 时请在 goods_details[].remark 中标注“映射缺失，已使用检索候选”，并输出所采用候选的 sku/规格信息。\n3.\
+            \ 映射与检索冲突未能解决时，优先返回 clarify_needed='true'，请求用户确认。"
+        - id: a1c85ba3-1506-4dc9-8917-ec7491bce4b9
+          role: user
+          text: '## 原始订单信息：{{#1763002619293.result#}}
+
+            ## 客户名称表：{{#1763609259081.result#}}
+
+            ## 当前时间：{{#1762938561146.text#}}
+
+            '
+        selected: false
+        structured_output:
+          schema:
+            properties:
+              clarify_needed:
+                description: 是否需要澄清，必须为字符串 'true' 或 'false'
+                type: string
+              clarify_question:
+                description: 中文一句最佳澄清问法，当 clarify_needed='true' 时必填；当 intent='未识别意图'
+                  时固定输出指定的澄清问题
+                type: string
+              confidence:
+                description: 置信度，取值范围 [0, 1]，数值类型
+                maximum: 1
+                minimum: 0
+                type: number
+              confidence_level:
+                description: 置信度等级，枚举值：low（<0.60）、medium（0.60~0.85）、high（≥0.85）
+                enum:
+                - low
+                - medium
+                - high
+                type: string
+              confidence_reason:
+                description: 置信度评估原因，12~50字
+                type: string
+              customer_goods:
+                description: 客户与物料的对应关系列表，格式为"客户名称:物料名称1,物料名称2;客户名称2:物料名称3"
+                type: string
+              customer_goods_list:
+                description: 客户与物料的对应关系列表，格式为：["客户名称：物料名称1", "客户名称：物料名称2"]
+                items:
+                  type: string
+                type: array
+              customerlist:
+                description: 所有订单中的客户名称列表，多个客户用逗号分隔
+                type: string
+              goodlistArray:
+                description: 所有订单中的物料名称列表，本字段主要用于迭代查询需求。
+                items:
+                  type: string
+                type: array
+              goodslist:
+                description: 所有订单中的物料名称列表，多个物料用逗号分隔
+                type: string
+              intent:
+                description: 意图类型，支持：自助下单、商品查询、未识别意图等
+                enum:
+                - 自助下单
+                - 未识别意图
+                type: string
+              missing_fields:
+                description: 缺失的关键字段名称列表，当 clarify_needed='true' 时必填
+                items:
+                  type: string
+                type: array
+              orderlist:
+                items:
+                  properties:
+                    basic_info:
+                      properties:
+                        invoice_info:
+                          description: 发票相关信息，发票类型可选值：不开票、增值税专用发票、增值税普通发票；可包含开票要求、开票时间、税率等补充信息
+                          type: string
+                        payment_info:
+                          description: 支付相关信息，支付方式可选值：账期支付、线下支付（银行转账）、承兑汇票、在线支付、银行转账+承兑汇票；可包含付款时间、付款期限等补充信息
+                          type: string
+                        remark_info:
+                          description: 提取订单中的相关备注：包括备注、订单备注等。同时增加显示合同单号或者订单号
+                          type: string
+                        settlement_info:
+                          description: 结算相关信息，结算方式可选值：银行转账、承兑汇票、银行转账+承兑汇票；可包含结算周期、结算数量等补充信息
+                          type: string
+                      required: []
+                      type: object
+                    customer_info:
+                      properties:
+                        customer_name:
+                          description: 客户的公司名称，一般取申购单位、买方、乙方、采购方等对应值，若无则选最可能的单位。
+                          type: string
+                      required:
+                      - customer_name
+                      type: object
+                    goods_details:
+                      items:
+                        properties:
+                          goods_name:
+                            description: 物料的名称
+                            type: string
+                          goods_type:
+                            description: 物料的商品类型分类
+                            type: string
+                          quantity:
+                            description: 物料的订购数量
+                            type: integer
+                          remark:
+                            description: 只取该行单个物料的备注，不要取整单备注。不要编造，没有为空
+                            type: string
+                          total_amount:
+                            description: 该物料的总金额（单价×数量）
+                            type: number
+                          unit:
+                            description: 物料的计量单位（如：kg、瓶、桶等）
+                            type: string
+                          unit_price:
+                            description: 单个物料的单价
+                            type: number
+                        required:
+                        - goods_name
+                        - quantity
+                        - unit
+                        type: object
+                      type: array
+                    order_info:
+                      properties:
+                        delivery_address:
+                          description: 货物送达的地址
+                          type: string
+                        delivery_method:
+                          description: 货物的配送方式。需根据"是否预售"字段选择：当"是否预售"为"否"时，可选值：物流配送、自提、码头提送、供应商直送、快递、托运、送货上门、厂车送货、五菱自提；当"是否预售"为"是"时，可选值：仓库自提、码头自提、仓库配送、码头提送、供应商直送、码头直送、供应商仓库提送
+                          type: string
+                        expected_delivery_date:
+                          description: 客户期望的货物交付日期，格式为YYYY-MM-DD
+                          format: date
+                          type: string
+                        is_presale:
+                          description: 订单是否为预售订单，取值：是/否。当取值为"是"时，配送方式需从预售配送方式中选择（仓库自提、码头自提、仓库配送、码头提送、供应商直送、码头直送、供应商仓库提送）；当取值为"否"时，配送方式从普通配送方式中选择（物流配送、自提、码头提送、供应商直送、快递、托运、送货上门、厂车送货、五菱自提）
+                          enum:
+                          - 是
+                          - 否
+                          type: string
+                        purchase_order_number:
+                          description: 客户的采购订单编号
+                          type: string
+                      required: []
+                      type: object
+                    supplier:
+                      properties:
+                        supplier_address:
+                          description: 供应商的联系地址
+                          type: string
+                        supplier_contact:
+                          description: 供应商的联系人姓名
+                          type: string
+                        supplier_name:
+                          description: 供应商的公司名称。西陇公司及其关联公司包括：西陇科学股份有限公司、广州市西陇化工有限公司、四川西陇科学有限公司、南宁市西陇化工有限公司、上海西陇化工有限公司、广州西陇精细化工技术有限公司、佛山西陇化工有限公司、广东西陇化工有限公司、广州有料供应链服务有限公司、佛山市陇昊新材料有限公司
+                          type: string
+                        supplier_phone:
+                          description: 供应商的联系电话
+                          type: string
+                      required: []
+                      type: object
+                  required:
+                  - customer_info
+                  - goods_details
+                  type: object
+                type: array
+            required:
+            - intent
+            - confidence
+            - confidence_level
+            - confidence_reason
+            - clarify_needed
+            - orderlist
+            - customerlist
+            - goodslist
+            - customer_goods_list
+            - customer_goods
+            type: object
+        structured_output_enabled: true
+        title: 意图识别
+        type: llm
+        vision:
+          configs:
+            detail: high
+            variable_selector:
+            - sys
+            - files
+          enabled: false
+      height: 87
+      id: '1761896534199'
+      position:
+        x: 2214.839326523916
+        y: 202
+      positionAbsolute:
+        x: 2214.839326523916
+        y: 202
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: e09d35d9-205b-434f-aa7f-79e23e731d83
+            value: 自助下单
+            varType: string
+            variable_selector:
+            - '1761896534199'
+            - structured_output
+            - intent
+          - comparison_operator: is
+            id: 3b4761ae-26b7-4609-8435-8bb07369f496
+            value: 'false'
+            varType: object
+            variable_selector:
+            - '1761896534199'
+            - structured_output
+            - clarify_needed
+          - comparison_operator: is
+            id: de714090-d696-4a05-9f07-bbb51a55dcb4
+            value: 'true'
+            varType: string
+            variable_selector:
+            - '1767943538483'
+            - exist
+          id: 'true'
+          logical_operator: and
+        - case_id: 12bbcbda-f650-4d28-a70e-3847a32b651d
+          conditions:
+          - comparison_operator: contains
+            id: c207caf6-00f3-4846-94f5-d2e00e6c46e8
+            value: 'false'
+            varType: string
+            variable_selector:
+            - '1767943538483'
+            - exist
+          - comparison_operator: is
+            id: 87a4114f-674c-4218-aeef-a0586e94ac8e
+            value: 'false'
+            varType: object
+            variable_selector:
+            - '1761896534199'
+            - structured_output
+            - clarify_needed
+          id: 12bbcbda-f650-4d28-a70e-3847a32b651d
+          logical_operator: and
+        - case_id: cc72a78a-d90d-4a8d-ad8c-6f0c9619f0c2
+          conditions:
+          - comparison_operator: is
+            id: feed78b8-db30-4b2d-b385-e5035840d984
+            value: 'true'
+            varType: string
+            variable_selector:
+            - '1761896534199'
+            - structured_output
+            - clarify_needed
+          id: cc72a78a-d90d-4a8d-ad8c-6f0c9619f0c2
+          logical_operator: and
+        selected: false
+        title: 条件分支 2
+        type: if-else
+      height: 297
+      id: '1762313281615'
+      position:
+        x: 2827.2451591849394
+        y: 202
+      positionAbsolute:
+        x: 2827.2451591849394
+        y: 202
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#1768805336659.text#}}'
+        selected: false
+        title: 订单生成结果
+        type: answer
+        variables: []
+      height: 102
+      id: '1762314751987'
+      position:
+        x: 6586.338595361298
+        y: 156.42846778753383
+      positionAbsolute:
+        x: 6586.338595361298
+        y: 156.42846778753383
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        dataset_ids:
+        - EzPB29o1+Ft4INbhEPk6Wv+lJ5XFpy+yfqyUqoBa0tRJw9ahgpacftg+TtomELdX
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: netease-youdao/bce-reranker-base_v1
+            provider: langgenius/siliconflow/siliconflow
+          score_threshold: null
+          top_k: 10
+        query_variable_selector:
+        - '1761896534199'
+        - structured_output
+        - customer_goods
+        retrieval_mode: multiple
+        selected: false
+        title: 历史订单
+        type: knowledge-retrieval
+      height: 89
+      id: '1762401118434'
+      position:
+        x: 3220.121405499578
+        y: 5.558696892032572
+      positionAbsolute:
+        x: 3220.121405499578
+        y: 5.558696892032572
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: '%Y-%m-%d %H:%M:%S'
+          form: form
+          human_description:
+            en_US: Time format in strftime standard.
+            ja_JP: Time format in strftime standard.
+            pt_BR: Time format in strftime standard.
+            zh_Hans: strftime 标准的时间格式。
+          label:
+            en_US: Format
+            ja_JP: Format
+            pt_BR: Format
+            zh_Hans: 格式
+          llm_description: null
+          max: null
+          min: null
+          name: format
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: UTC
+          form: form
+          human_description:
+            en_US: Timezone
+            ja_JP: Timezone
+            pt_BR: Timezone
+            zh_Hans: 时区
+          label:
+            en_US: Timezone
+            ja_JP: Timezone
+            pt_BR: Timezone
+            zh_Hans: 时区
+          llm_description: null
+          max: null
+          min: null
+          name: timezone
+          options:
+          - icon: null
+            label:
+              en_US: UTC
+              ja_JP: UTC
+              pt_BR: UTC
+              zh_Hans: UTC
+            value: UTC
+          - icon: null
+            label:
+              en_US: America/New_York
+              ja_JP: America/New_York
+              pt_BR: America/New_York
+              zh_Hans: 美洲/纽约
+            value: America/New_York
+          - icon: null
+            label:
+              en_US: America/Los_Angeles
+              ja_JP: America/Los_Angeles
+              pt_BR: America/Los_Angeles
+              zh_Hans: 美洲/洛杉矶
+            value: America/Los_Angeles
+          - icon: null
+            label:
+              en_US: America/Chicago
+              ja_JP: America/Chicago
+              pt_BR: America/Chicago
+              zh_Hans: 美洲/芝加哥
+            value: America/Chicago
+          - icon: null
+            label:
+              en_US: America/Sao_Paulo
+              ja_JP: America/Sao_Paulo
+              pt_BR: América/São Paulo
+              zh_Hans: 美洲/圣保罗
+            value: America/Sao_Paulo
+          - icon: null
+            label:
+              en_US: Asia/Shanghai
+              ja_JP: Asia/Shanghai
+              pt_BR: Asia/Shanghai
+              zh_Hans: 亚洲/上海
+            value: Asia/Shanghai
+          - icon: null
+            label:
+              en_US: Asia/Ho_Chi_Minh
+              ja_JP: Asia/Ho_Chi_Minh
+              pt_BR: Ásia/Ho Chi Minh
+              zh_Hans: 亚洲/胡志明市
+            value: Asia/Ho_Chi_Minh
+          - icon: null
+            label:
+              en_US: Asia/Tokyo
+              ja_JP: Asia/Tokyo
+              pt_BR: Asia/Tokyo
+              zh_Hans: 亚洲/东京
+            value: Asia/Tokyo
+          - icon: null
+            label:
+              en_US: Asia/Dubai
+              ja_JP: Asia/Dubai
+              pt_BR: Asia/Dubai
+              zh_Hans: 亚洲/迪拜
+            value: Asia/Dubai
+          - icon: null
+            label:
+              en_US: Asia/Kolkata
+              ja_JP: Asia/Kolkata
+              pt_BR: Asia/Kolkata
+              zh_Hans: 亚洲/加尔各答
+            value: Asia/Kolkata
+          - icon: null
+            label:
+              en_US: Asia/Seoul
+              ja_JP: Asia/Seoul
+              pt_BR: Asia/Seoul
+              zh_Hans: 亚洲/首尔
+            value: Asia/Seoul
+          - icon: null
+            label:
+              en_US: Asia/Singapore
+              ja_JP: Asia/Singapore
+              pt_BR: Asia/Singapore
+              zh_Hans: 亚洲/新加坡
+            value: Asia/Singapore
+          - icon: null
+            label:
+              en_US: Europe/London
+              ja_JP: Europe/London
+              pt_BR: Europe/London
+              zh_Hans: 欧洲/伦敦
+            value: Europe/London
+          - icon: null
+            label:
+              en_US: Europe/Berlin
+              ja_JP: Europe/Berlin
+              pt_BR: Europe/Berlin
+              zh_Hans: 欧洲/柏林
+            value: Europe/Berlin
+          - icon: null
+            label:
+              en_US: Europe/Moscow
+              ja_JP: Europe/Moscow
+              pt_BR: Europe/Moscow
+              zh_Hans: 欧洲/莫斯科
+            value: Europe/Moscow
+          - icon: null
+            label:
+              en_US: Australia/Sydney
+              ja_JP: Australia/Sydney
+              pt_BR: Australia/Sydney
+              zh_Hans: 澳大利亚/悉尼
+            value: Australia/Sydney
+          - icon: null
+            label:
+              en_US: Pacific/Auckland
+              ja_JP: Pacific/Auckland
+              pt_BR: Pacific/Auckland
+              zh_Hans: 太平洋/奥克兰
+            value: Pacific/Auckland
+          - icon: null
+            label:
+              en_US: Africa/Cairo
+              ja_JP: Africa/Cairo
+              pt_BR: Africa/Cairo
+              zh_Hans: 非洲/开罗
+            value: Africa/Cairo
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        params:
+          format: ''
+          timezone: ''
+        provider_id: time
+        provider_name: time
+        provider_type: builtin
+        selected: false
+        title: 获取当前时间
+        tool_configurations:
+          format:
+            type: mixed
+            value: '%Y-%m-%d %H:%M:%S'
+          timezone:
+            type: constant
+            value: UTC
+        tool_description: 一个用于获取当前时间的工具。
+        tool_label: 获取当前时间
+        tool_name: current_time
+        tool_node_version: '2'
+        tool_parameters: {}
+        type: tool
+      height: 113
+      id: '1762938561146'
+      position:
+        x: 1546.764116079512
+        y: 202
+      positionAbsolute:
+        x: 1546.764116079512
+        y: 202
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: empty
+            id: 8c3d9a64-649c-4377-a093-31c7b0def403
+            value: ''
+            varType: array[file]
+            variable_selector:
+            - sys
+            - files
+          id: 'true'
+          logical_operator: and
+        - case_id: 88961e17-cac2-4227-b81a-3d3be1811abc
+          conditions:
+          - comparison_operator: not empty
+            id: 35508dae-274c-4225-b53c-6cd4e6484e76
+            sub_variable_condition:
+              case_id: 78ee0bb4-f70d-4458-813a-fbdb861724d1
+              conditions:
+              - comparison_operator: is
+                id: b524e84f-115d-412a-823e-576cc4fb65dc
+                key: mime_type
+                value: pdf
+                varType: string
+              logical_operator: and
+            value: ''
+            varType: array[file]
+            variable_selector:
+            - sys
+            - files
+          - comparison_operator: contains
+            id: f398e160-5390-4dac-9e86-c3649d076100
+            sub_variable_condition:
+              case_id: 68e1e243-c59d-4324-91e3-710810d719bf
+              conditions:
+              - comparison_operator: in
+                id: d15935a9-397e-47ed-a791-b98bf2544dd6
+                key: type
+                value:
+                - image
+                varType: string
+              logical_operator: or
+            value: ''
+            varType: array[file]
+            variable_selector:
+            - sys
+            - files
+          id: 88961e17-cac2-4227-b81a-3d3be1811abc
+          logical_operator: and
+        - case_id: 811687bf-6678-4ca6-aff8-a1c878a822fc
+          conditions:
+          - comparison_operator: contains
+            id: 23003665-227f-4abc-b37e-c6d48d037e6b
+            sub_variable_condition:
+              case_id: ac0011d8-654c-4774-8b31-602663cacf42
+              conditions:
+              - comparison_operator: is
+                id: ec94fea5-f057-493f-8a3b-749d5488e6da
+                key: extension
+                value: .pdf
+                varType: string
+              logical_operator: or
+            value: ''
+            varType: array[file]
+            variable_selector:
+            - sys
+            - files
+          - comparison_operator: not empty
+            id: 4e9531d5-f7a3-4290-894f-ec5cf9ab85e8
+            value: ''
+            varType: array[file]
+            variable_selector:
+            - sys
+            - files
+          id: 811687bf-6678-4ca6-aff8-a1c878a822fc
+          logical_operator: and
+        desc: 根据用户输入的信息（文字/图片/pdf/文档）区分流入不同的条件分支
+        selected: false
+        title: 区分输入类型
+        type: if-else
+      height: 363
+      id: '1762997677438'
+      position:
+        x: 397.709679322842
+        y: 261.1793241001205
+      positionAbsolute:
+        x: 397.709679322842
+        y: 261.1793241001205
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_array_file: true
+        selected: false
+        title: 文档提取器
+        type: document-extractor
+        variable_selector:
+        - sys
+        - files
+      height: 92
+      id: '1762998652862'
+      position:
+        x: 805.0065428489477
+        y: 486.7308653194235
+      positionAbsolute:
+        x: 805.0065428489477
+        y: 486.7308653194235
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(query: str, image_text: str, file_text: list) -> dict:\n \
+          \   \"\"\"\n    合并用户输入的文本、图片文本、文件文本，输出为markdown格式\n    不同的输入相互独立，每个部分独立显示\n\
+          \    \"\"\"\n    sections = []\n    \n    # 处理用户输入文本\n    if query and query.strip():\n\
+          \        sections.append(\"【用户输入文本】\\n\\n\" + query.strip())\n    \n   \
+          \ # 处理图片文本\n    if image_text and image_text.strip():\n        sections.append(\"\
+          【图片文本】\\n\\n\" + image_text.strip())\n    \n    # 处理文件文本（数组格式）\n    if file_text\
+          \ and isinstance(file_text, list):\n        file_contents = []\n       \
+          \ for idx, text in enumerate(file_text, 1):\n            if text and str(text).strip():\n\
+          \                file_contents.append(str(text).strip())\n        \n   \
+          \     if file_contents:\n            # 如果多个文件，用分隔符分开\n            if len(file_contents)\
+          \ > 1:\n                file_text_combined = \"\\n\\n---\\n\\n\".join(\n\
+          \                    f\"文件{idx}:\\n{content}\" \n                    for\
+          \ idx, content in enumerate(file_contents, 1)\n                )\n     \
+          \       else:\n                file_text_combined = file_contents[0]\n \
+          \           \n            sections.append(\"【文件文本】\\n\\n\" + file_text_combined)\n\
+          \    \n    # 合并所有部分，用空行分隔\n    result = \"\\n\\n\".join(sections) if sections\
+          \ else \"\"\n    \n    return {\"result\": result}"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 文本合并
+        type: code
+        variables:
+        - value_selector:
+          - sys
+          - query
+          value_type: string
+          variable: query
+        - value_selector:
+          - llm
+          - text
+          value_type: string
+          variable: image_text
+        - value_selector:
+          - '1762998652862'
+          - text
+          value_type: array[string]
+          variable: file_text
+      height: 51
+      id: '1763002619293'
+      position:
+        x: 1181.8802989088686
+        y: 296.3988186004194
+      positionAbsolute:
+        x: 1181.8802989088686
+        y: 296.3988186004194
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        dataset_ids:
+        - 4YOP1MeE8bnkmmQtUom0RDojkj1Xi7g2GNhhxDSUtEsZ/hQTabPUXIRguwcvYTvi
+        desc: 根据业务员ID检索客户信息
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: netease-youdao/bce-reranker-base_v1
+            provider: langgenius/siliconflow/siliconflow
+          score_threshold: null
+          top_k: 1
+          weights:
+            keyword_setting:
+              keyword_weight: 0.3
+            vector_setting:
+              embedding_model_name: BAAI/bge-m3
+              embedding_provider_name: langgenius/siliconflow/siliconflow
+              vector_weight: 0.7
+            weight_type: customized
+        query_variable_selector:
+        - start
+        - userid
+        retrieval_mode: multiple
+        selected: false
+        title: 客户业务关系
+        type: knowledge-retrieval
+      height: 117
+      id: '1763608099446'
+      position:
+        x: 1546.764116079512
+        y: 363.2901065432534
+      positionAbsolute:
+        x: 1546.764116079512
+        y: 363.2901065432534
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(instructions: list) -> dict:\n    contents = []\n    for item\
+          \ in instructions:\n        content = item.get('content', '')\n        if\
+          \ content:\n            contents.append(content)\n    \n    markdown_table\
+          \ = \"| Content |\\n|---------|\\n\"\n    for content in contents:\n   \
+          \     markdown_table += f\"| {content} |\\n\"\n    \n    return {'result':\
+          \ markdown_table}"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行-检索客户
+        type: code
+        variables:
+        - value_selector:
+          - '1763608099446'
+          - result
+          value_type: array[object]
+          variable: instructions
+      height: 51
+      id: '1763609259081'
+      position:
+        x: 1882.722014356831
+        y: 363.2901065432534
+      positionAbsolute:
+        x: 1882.722014356831
+        y: 363.2901065432534
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(instructions: list) -> dict:\n    contents = []\n    for item\
+          \ in instructions:\n        content = item.get('content', '')\n        if\
+          \ content:\n            contents.append(content)\n    \n    markdown_table\
+          \ = \"| Content |\\n|---------|\\n\"\n    for content in contents:\n   \
+          \     markdown_table += f\"| {content} |\\n\"\n    \n    return {'result':\
+          \ markdown_table}"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行-历史订单
+        type: code
+        variables:
+        - value_selector:
+          - '1762401118434'
+          - result
+          value_type: array[object]
+          variable: instructions
+      height: 51
+      id: '17636101864200'
+      position:
+        x: 4401.254592090135
+        y: 5.558696892032572
+      positionAbsolute:
+        x: 4401.254592090135
+        y: 5.558696892032572
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(instructions: list) -> dict:\n    \"\"\"\n    商品提取节点：按商品类型分类\n\
+          \    A类：商品类型=1或2（易制毒+易制爆、易制毒）\n    B类：商品类型=0、3或4（普通商品、易制爆、普通危险品）\n    \"\
+          \"\"\n    \n    def extract_goods_type(content: str) -> int:\n        \"\
+          \"\"从商品信息中提取商品类型\"\"\"\n        if not content:\n            return -1\n\
+          \        \n        # 查找\"商品类型:\"后面的数字\n        parts = content.split(';')\n\
+          \        for part in parts:\n            part = part.strip()\n         \
+          \   if part.startswith('商品类型:'):\n                try:\n               \
+          \     goods_type = int(part.split(':', 1)[1].strip())\n                \
+          \    return goods_type\n                except (ValueError, IndexError):\n\
+          \                    return -1\n        return -1\n    \n    # 分类存储\n  \
+          \  class_a_items = []  # A类：商品类型=1或2\n    class_b_items = []  # B类：商品类型=0、3或4\n\
+          \    unknown_items = []  # 无法识别的商品\n    \n    # 遍历所有商品信息\n    for item in\
+          \ instructions:\n        content = item.get('content', '')\n        if not\
+          \ content:\n            continue\n        \n        goods_type = extract_goods_type(content)\n\
+          \        \n        if goods_type == -1:\n            # 无法提取商品类型\n      \
+          \      unknown_items.append(content)\n        elif goods_type in [1, 2]:\n\
+          \            # A类：易制毒+易制爆(1)、易制毒(2)\n            class_a_items.append(content)\n\
+          \        elif goods_type in [0, 3, 4]:\n            # B类：普通商品(0)、易制爆(3)、普通危险品(4)\n\
+          \            class_b_items.append(content)\n        else:\n            #\
+          \ 其他未知类型\n            unknown_items.append(content)\n    \n    # 生成A类表格\n\
+          \    class_a_table = \"## A类商品（商品类型=1或2：易制毒+易制爆、易制毒）\\n\\n| Content |\\\
+          n|---------|\\n\"\n    for content in class_a_items:\n        class_a_table\
+          \ += f\"| {content} |\\n\"\n    if not class_a_items:\n        class_a_table\
+          \ += \"| （无A类商品） |\\n\"\n    \n    # 生成B类表格\n    class_b_table = \"\\n##\
+          \ B类商品（商品类型=0、3或4：普通商品、易制爆、普通危险品）\\n\\n| Content |\\n|---------|\\n\"\n\
+          \    for content in class_b_items:\n        class_b_table += f\"| {content}\
+          \ |\\n\"\n    if not class_b_items:\n        class_b_table += \"| （无B类商品）\
+          \ |\\n\"\n    \n    # 生成未知类型表格（如果有）\n    unknown_table = \"\"\n    if unknown_items:\n\
+          \        unknown_table = \"\\n## 未知类型商品（无法识别商品类型）\\n\\n| Content |\\n|---------|\\\
+          n\"\n        for content in unknown_items:\n            unknown_table +=\
+          \ f\"| {content} |\\n\"\n    \n    # 合并所有表格\n    result = class_a_table\
+          \ + class_b_table + unknown_table\n    \n    # 计算商品总数（A类+B类+未知类型）\n    total_goods_count\
+          \ = len(class_a_items) + len(class_b_items) + len(unknown_items)\n    \n\
+          \    # 判断是否超过10个：10个及10以下为true，10个以上为false\n    is_over_10 = 'false' if\
+          \ total_goods_count > 10 else 'true'\n    \n    return {'result': result,\
+          \ 'goods_count': str(total_goods_count), 'is_over_10': is_over_10}\n"
+        code_language: python3
+        outputs:
+          goods_count:
+            children: null
+            type: string
+          is_over_10:
+            children: null
+            type: string
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行-商品提取
+        type: code
+        variables:
+        - value_selector:
+          - '1765360667695'
+          - output
+          value_type: array[object]
+          variable: instructions
+      height: 51
+      id: '1764249360620'
+      position:
+        x: 4401.254592090135
+        y: 127.75951801893382
+      positionAbsolute:
+        x: 4401.254592090135
+        y: 127.75951801893382
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        error_handle_mode: terminated
+        flatten_output: true
+        height: 238
+        is_parallel: true
+        iterator_input_type: object
+        iterator_selector:
+        - '1761896534199'
+        - structured_output
+        - customer_goods_list
+        output_selector:
+        - '1765360853512'
+        - result
+        output_type: array[object]
+        parallel_nums: 5
+        selected: false
+        start_node_id: 1765360667695start
+        title: 迭代-商品主数据
+        type: iteration
+        width: 1130
+      height: 238
+      id: '1765360667695'
+      position:
+        x: 3220.121405499578
+        y: 127.75951801893382
+      positionAbsolute:
+        x: 3220.121405499578
+        y: 127.75951801893382
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 1130
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1765360667695start
+      parentId: '1765360667695'
+      position:
+        x: 60
+        y: 95
+      positionAbsolute:
+        x: 3280.121405499578
+        y: 222.75951801893382
+      selectable: false
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        code: "def main(instructions: list) -> dict:\n    contents = []\n    inventory_code_only\
+          \ = ''  # XL-客户&商品对应1129的存货编码\n    ship_company = ''  # XL-历史订单的发货公司\n\n\
+          \    def normalize(part: str) -> str:\n        return part.strip().strip('\"\
+          ').strip()\n\n    def extract_value(part: str, keys: list[str]) -> str:\n\
+          \        part_norm = normalize(part)\n        for key in keys:\n       \
+          \     if key in part_norm:\n                # 仅按第一个分隔符切分\n             \
+          \   value = part_norm.split(key, 1)[-1].strip(':：\"').strip()\n        \
+          \        return value\n        return ''\n\n    for item in instructions:\n\
+          \        content = item.get('content', '')\n        if not content:\n  \
+          \          continue\n\n        contents.append(content)\n        inventory_code\
+          \ = ''\n\n        parts = content.split(';')\n        for part in parts:\n\
+          \            part_norm = normalize(part)\n            # 适配不同分隔符/引号形式\n \
+          \           if part_norm.startswith('存货编码'):\n                inventory_code\
+          \ = extract_value(part_norm, ['存货编码:', '存货编码：', '存货编码\":\"'])\n        \
+          \    elif '发货公司' in part_norm:\n                ship_company_candidate =\
+          \ extract_value(part_norm, ['发货公司:', '发货公司：', '发货公司\":\"'])\n          \
+          \      if ship_company_candidate:\n                    ship_company = ship_company_candidate\
+          \ if not ship_company else ship_company\n\n        if not inventory_code_only\
+          \ and inventory_code:\n            inventory_code_only = inventory_code\n\
+          \n    goodslist2_items = []\n    if inventory_code_only:\n        goodslist2_items.append(inventory_code_only)\n\
+          \    if ship_company:\n        goodslist2_items.append(ship_company)\n\n\
+          \    goodslist2 = '；'.join(goodslist2_items) if goodslist2_items else ''\n\
+          \n    markdown_table = \"| Content |\\n|---------|\\n\"\n    for content\
+          \ in contents:\n        markdown_table += f\"| {content} |\\n\"\n\n    return\
+          \ {'result': markdown_table, 'goodslist2': goodslist2}\n\n"
+        code_language: python3
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765360667695'
+        outputs:
+          goodslist2:
+            children: null
+            type: string
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 提取存货编码
+        type: code
+        variables:
+        - value_selector:
+          - '1765423839873'
+          - result
+          value_type: array[object]
+          variable: instructions
+      height: 51
+      id: '1765360725761'
+      parentId: '1765360667695'
+      position:
+        x: 506
+        y: 93
+      positionAbsolute:
+        x: 3726.121405499578
+        y: 220.75951801893382
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        dataset_ids:
+        - UtRtDK4XawalF4/vNPBvjGFhFnIn1b/jBt9pUAHAe05/ISFahiF+cXMkbqN52y4t
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765360667695'
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: netease-youdao/bce-reranker-base_v1
+            provider: langgenius/siliconflow/siliconflow
+          score_threshold: null
+          top_k: 1
+        query_variable_selector:
+        - '1765360725761'
+        - goodslist2
+        retrieval_mode: multiple
+        selected: false
+        title: 查商品主数据
+        type: knowledge-retrieval
+      height: 89
+      id: '1765360853512'
+      parentId: '1765360667695'
+      position:
+        x: 821.9515988339317
+        y: 90.68644356206738
+      positionAbsolute:
+        x: 4042.0730043335097
+        y: 218.4459615810012
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        dataset_ids:
+        - EzPB29o1+Ft4INbhEPk6Wv+lJ5XFpy+yfqyUqoBa0tRJw9ahgpacftg+TtomELdX
+        - bXnpT2kjYSmuDlnZMIkPxfQqv1MiwiIRVFCN8ILadUkHEXHw33+W6VBol9F95aXT
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765360667695'
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: netease-youdao/bce-reranker-base_v1
+            provider: langgenius/siliconflow/siliconflow
+          score_threshold: null
+          top_k: 3
+          weights:
+            keyword_setting:
+              keyword_weight: 0.4
+            vector_setting:
+              embedding_model_name: BAAI/bge-m3
+              embedding_provider_name: langgenius/siliconflow/siliconflow
+              vector_weight: 0.6
+            weight_type: customized
+        query_variable_selector:
+        - '1765360667695'
+        - item
+        retrieval_mode: multiple
+        selected: false
+        title: 查存货编码
+        type: knowledge-retrieval
+      height: 117
+      id: '1765423839873'
+      parentId: '1765360667695'
+      position:
+        x: 178.24747664040706
+        y: 93.07700931765919
+      positionAbsolute:
+        x: 3398.368882139985
+        y: 220.836527336593
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "def main(instructions: list) -> dict:\n    contents = []\n    for item\
+          \ in instructions:\n        content = item.get('content', '')\n        if\
+          \ content:\n            contents.append(content)\n    \n    markdown_table\
+          \ = \"| Content |\\n|---------|\\n\"\n    for content in contents:\n   \
+          \     markdown_table += f\"| {content} |\\n\"\n    \n    return {'result':\
+          \ markdown_table}"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 -客户商品对应
+        type: code
+        variables:
+        - value_selector:
+          - '1765703851635'
+          - output
+          value_type: array[string]
+          variable: instructions
+      height: 51
+      id: '1765703665327'
+      position:
+        x: 4401.254592090135
+        y: 392.22635760798016
+      positionAbsolute:
+        x: 4401.254592090135
+        y: 392.22635760798016
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        error_handle_mode: terminated
+        height: 210
+        is_parallel: true
+        iterator_input_type: object
+        iterator_selector:
+        - '1761896534199'
+        - structured_output
+        - customer_goods_list
+        output_selector:
+        - '1765703870829'
+        - result
+        output_type: array[object]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1765703851635start
+        title: 迭代 -客户商品对应
+        type: iteration
+        width: 486
+      height: 210
+      id: '1765703851635'
+      position:
+        x: 3220.121405499578
+        y: 392.22635760798016
+      positionAbsolute:
+        x: 3220.121405499578
+        y: 392.22635760798016
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 486
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1765703851635start
+      parentId: '1765703851635'
+      position:
+        x: 60
+        y: 81
+      positionAbsolute:
+        x: 3280.121405499578
+        y: 473.22635760798016
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        dataset_ids:
+        - bXnpT2kjYSmuDlnZMIkPxfQqv1MiwiIRVFCN8ILadUkHEXHw33+W6VBol9F95aXT
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765703851635'
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: gte-rerank
+            provider: langgenius/tongyi/tongyi
+          score_threshold: null
+          top_k: 1
+        query_variable_selector:
+        - '1765703851635'
+        - item
+        retrieval_mode: multiple
+        selected: false
+        title: 客户商品对应
+        type: knowledge-retrieval
+      height: 89
+      id: '1765703870829'
+      parentId: '1765703851635'
+      position:
+        x: 166.29827512185557
+        y: 78.69570091867683
+      positionAbsolute:
+        x: 3386.4196806214336
+        y: 470.922058526657
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: b727d224-4a06-465f-9c27-7b5154b8b49e
+            value: 'true'
+            varType: string
+            variable_selector:
+            - '1764249360620'
+            - is_over_10
+          - comparison_operator: is
+            id: ae25a08b-3c3c-45f2-a0b8-eed0bbfddd89
+            value: '0'
+            varType: string
+            variable_selector:
+            - start
+            - is_copl
+          id: 'true'
+          logical_operator: and
+        - case_id: a643cdda-18df-4627-abc0-29d2b21a516e
+          conditions:
+          - comparison_operator: is
+            id: b0fba68d-dcfb-4b99-8851-3a647b857e57
+            value: 'false'
+            varType: string
+            variable_selector:
+            - '1764249360620'
+            - is_over_10
+          - comparison_operator: is
+            id: 3fb01181-1d72-4f19-a93f-5414e3c21027
+            value: '0'
+            varType: string
+            variable_selector:
+            - start
+            - is_copl
+          id: a643cdda-18df-4627-abc0-29d2b21a516e
+          logical_operator: and
+        - case_id: 1b5dec31-c310-4c44-9bea-f0c7a4698277
+          conditions:
+          - comparison_operator: is
+            id: 1673ec6c-8f7c-4340-a4d3-2563c9160f51
+            value: '1'
+            varType: string
+            variable_selector:
+            - start
+            - is_copl
+          id: 1b5dec31-c310-4c44-9bea-f0c7a4698277
+          logical_operator: and
+        selected: false
+        title: 条件分支 3
+        type: if-else
+      height: 271
+      id: '1766568770593'
+      position:
+        x: 4752.157096410738
+        y: 177.90318369879515
+      positionAbsolute:
+        x: 4752.157096410738
+        y: 177.90318369879515
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        memory:
+          query_prompt_template: '## 意图识别信息：{{#1761896534199.structured_output#}}
+
+            ## 用户输入：{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 50
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen-plus-latest
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 1c5eb7f7-361b-41f5-bdfb-e70a311bc96d
+          role: system
+          text: "你是订单信息组装专家，将已分类的商品信息组合成标准化JSON订单。\n\n## 核心原则\n1. **客户隔离**：不同客户必须拆分为独立订单\n\
+            2. **商品类型分离**：同一客户若同时有A类和B类商品，必须拆分为两个订单；同一客户同类型商品不可随意拆单\n3. **单位一致**：采购单位与系统基本单位不一致时必须执行换算\n\
+            4. **字段可追溯**：所有推理字段需标注来源，缺失项明确说明\"无法取值\"\n\n## 核心规则\n\n### 重要说明\n**内部商品信息已按商品类型分类**，包含：\n\
+            - **A类商品**：商品类型=1或2（易制毒+易制爆、易制毒）\n- **B类商品**：商品类型=0、3或4（普通商品、易制爆、普通危险品）\n\
+            \n**必须严格按照已分类的结果组合订单，不得将A类和B类商品混在同一订单中！**\n\n### 订单组合流程\n对每个客户执行以下步骤：\n\
+            \n**步骤1：读取已分类商品信息**\n- 从内部商品信息中识别A类商品和B类商品（已按分类标记）\n- 双向商品匹配：对每个客户商品，在内部商品信息中查找匹配；对每个内部商品（按A类/B类分类），在客户商品列表中查找匹配\n\
+            - 匹配策略：精确匹配，商品名称完全一致；模糊匹配，商品名称相似（如\"甲酸\"与\"甲酸 CP级 25KG/桶\"）；别名匹配：通过客户对应关系表匹配\n\
+            \n**步骤2：按分类组合订单（强制规则）**\n- **仅A类商品** → 生成1个A类订单（所有A类商品放入该订单）\n- **仅B类商品**\
+            \ → 生成1个B类订单（所有B类商品放入该订单）\n- **同时有A类和B类** → **必须拆分为2个订单**：\n  - 订单1：仅包含A类商品（必须有实际商品，不能为空）\n\
+            \  - 订单2：仅包含B类商品（必须有实际商品，不能为空）\n  - **禁止将A类和B类商品混在同一订单中！**，如果所有商品都是同一类型，只生成1个订单，不要生成空的占位订单\n\
+            \n**步骤3：强制单位换算检查和执行**\n- **采购单位**：客户在采购单中使用的单位，来源于意图识别结果中的`unit`字段\n-\
+            \ **系统基本单位**：系统内部使用的标准单位，来源于内部商品信息中的`单位`字段\n  - \U0001F534 **必须检查采购单位与系统基本单位是否一致**\n\
+            \  - \U0001F534 **当采购单位≠系统基本单位时，必须执行单位换算，不得跳过**\n  - \U0001F6A8 **甲苯强制换算示例**：采购单\"\
+            6桶，3162元/桶\" + 内部商品信息\"AR170kg/桶，基本单位KG\" \n    - **换算过程**：下单数量 = 采购数量\
+            \ × 规格中的KG数 = 6 × 170 = 1020 KG；含税单价 = 采购单价 ÷ 规格中的KG数 = 3162 ÷ 170 = 18.6\
+            \ 元/KG\n    - **最终输出**：amount=\"1020\", unit=\"KG\", price=\"18.6\"\n\
+            \  - \U0001F6A8 **七水合硫酸亚铁（硫酸亚铁）强制换算示例**：采购单\"60千克，120元/千克\" + 系统\"AR500g/瓶，基本单位瓶\"\
+            \ → 最终输出：amount=\"120\", unit=\"瓶\", price=\"60.00\"（120=60000÷500，60.00=120×0.5）\n\
+            \  - \U0001F6A8 **氯化钠强制换算示例**：采购单\"10千克，11.6元/千克\" + 系统\"CP25kg/袋，基本单位袋\"\
+            \ → 最终输出：amount=\"20\", unit=\"袋\", price=\"5.8\"（20=10÷(500÷1000)，5.8=11.6×(500÷1000)）\n\
+            \n**步骤4：单位换算规则**\n  - 当采购单位=桶，且基本单位=KG，那么下单数量=采购数量×规格中的KG数，含税单价=采购单价÷规格中的KG数\n\
+            \  - 当采购单位=支，且基本单位=瓶，那么下单数量=采购数量，含税单价=采购单价\n  - 当采购单位=千克，且基本单位=KG，那么下单数量=采购数量，含税单价=采购单价\n\
+            \  - 当采购单位 = 千克，且基本单位 = 瓶，那么 下单数量 = 采购数量 ÷ (规格中的克数 ÷ 1000)，含税单价 = 采购单价\
+            \ × (规格中的克数 ÷ 1000)\n  - 当采购单位=克，且基本单位=瓶，那么下单数量=采购数量÷规格中的克数，含税单价=采购单价×规格中的克数\n\
+            \  - 当采购单位 = 升，且基本单位 = 瓶，那么下单数量 = 采购数量（升） ÷ （规格中的毫升数 ÷ 1000），含税单价 = 采购单价（元/升）\
+            \ × （规格中的毫升数 ÷ 1000）\n\n**步骤5：价格处理原则**\n  - 客户采购的商品如果单价为空或时价，则从历史订单中获取（按换算后的基本单位计算）\n\
+            \  - 单价规则：换算后单价(如有) > 客户采购单单价 > 历史订单单价，按需进行换算规则转换\n  - \U0001F6A8 **输出必须显示换算后的数量和单价**，确保两者完全一致\n\
+            \n**多客户处理**：每个客户独立处理，互不影响\n\n## 输出要求（JSON）\n\n1. 最终只输出一个 ```xl_order_form```\
+            \ 代码块，内部必须是合法 JSON。  \n2. JSON 根对象固定为 `orders`，包含一个 `summary` 对象和 `orders`\
+            \ 数组（订单索引从 0 递增）。\n\n### 1. `summary` 对象\n\n- `customers`：去重后的客户数量（数字类型）\
+            \  \n- `orders`：订单总数（拆单后订单数，数字类型）  \n- `items`：所有订单中商品数量总和（按换算后的数量累加，数字类型）\
+            \  \n- `note`：固定文本 `AI已自动匹配商品，紫色框表示推理值。点击修改。`（字符串类型）\n\n### 2. `orders`\
+            \ 数组中的订单对象（订单级）\n\n- 关键字段：\n  - `idx`：从 0 开始的索引（数字类型）  \n  - `title`：`订单{idx+1}`（字符串类型）\
+            \  \n  - `customerName`：客户完整名称（前文\"客户名称\"规则：历史订单 > 客户业务关系 > 用户输入）（字符串类型）\
+            \  \n  - `buyerCompanyId`：客户ID（字符串类型） \n  - `sellerName` / `sellerCompanyId`：卖方公司名称和\
+            \ ID，默认取意图识别 supplier_name 字段不能改，没有再取历史订单；ID取值需符合枚举值，不能编造\n  - `deliverName`：发货公司，默认取历史订单（字符串类型）\
+            \  \n  - `payType` / `settleType` / `invoiceType` / `deliverType`：只允许使用枚举值中的数字字符串（字符串类型）\
+            \  \n  - `description`：订单备注，由两部分组成：（1）原采购单编号（订单号或合同号，按原单实际存在订单号填写，可用分号拼接多个编号）；（2）订单备注文本，取任一历史订单备注。如：订单号：4500706501；根据OA通知分批发货。不要编造内容，只能以原单据号和历史订单为准，整个字段如无内容则输出空字符串。\n\
+            \  - `headerNote`：`{第一个商品名}等 ({数量/种类描述}) • 期望 {最早交货日期}`（字符串类型）  \n   \
+            \ - 数量/种类示例：`3种商品`、`12件`、`300件`  \n    - 日期格式：`YYYY-MM-DD`  \n- 可选字段：\n\
+            \  - `isMissingFields`：当订单级存在必填字段缺失时标记为 `true`，否则不输出该字段（布尔类型）\n\n### 3.\
+            \ `fields` 对象（订单显示字段）\n\n- 仅用于展示文本，不改变数值含义：\n    - `payTypeText`/`settleTypeText`/`invoiceTypeText`/`deliverTypeText`：根据枚举值映射中文（字符串类型）\
+            \  \n- 如字段为推理补充，在对应 Text 后追加 `（AI已自动推理，需复核）`  \n- 未出现的数值字段，可在 `fields`\
+            \ 中省略对应 Text 字段\n\n### 4. `skus` 数组（商品行）\n\n- 每个订单对象下有一个 `skus` 数组，内部包含若干商品对象：\
+            \  \n  - `name`：内部商品名称（标准名称）（字符串类型）  \n  - `customerName`：客户原始商品名称（字符串类型）\
+            \  \n  - `skuId` / `goodsId`：内部商品的skuId和goodsId，内部商品信息取值（字符串类型）  \n  -\
+            \ `storeCode`：存货编码（字符串类型）\n  - `spec` / `brand`/ `model`：规格 、 品牌 、 型号/级别，缺失用显示空字符串（字符串类型）\
+            \  \n  - `goodsType` / `goodsTypeText`：商品类型枚举值及中文说明（数字类型/字符串类型）  \n  -\
+            \ `amount` / `unit` / `price`：**换算后的数量、基本单位、含税单价**，必须符合前文\"单位换算规则\" ，\"\
+            重复商品数量合并要求\"（字符串类型）  \n  - `limitMin`：起订量，内部商品信息取值（字符串类型）  \n  - `warehouseId`\
+            \ / `warehouseName`：仓库ID与仓库名称，历史订单取值，没有为空字符串，不要编造（字符串类型） \n  - `expectDeliverDate`：期望交货日期\
+            \ `YYYY-MM-DD`，无则省略该字段（字符串类型）  \n  - `remark`：sku级别备注，同customerRemark字段取值，只取单个商品的备注，不要取整单备注，没有为空字符串，不要编造\n\
+            \  - `customerSpec`/`customerUnit`/`customerAmount`/`customerPrice`/`customerRemark`：来源于意图识别对应字段，goods_name/\
+            \ unit / quantity / unit_price / remark，对应取值，不要编造，没有为空（字符串类型）\n- 可选：`isMissing`，当该商品行存在必填字段缺失时标记为\
+            \ `true`，否则不输出（布尔类型）\n\n### 5. `reviewNotes` 数组（复核提醒）\n\n- 有需复核内容时生成 `reviewNotes`\
+            \ 数组，内部包含若干字符串元素：  \n  - 需标明推理逻辑、字段冲突情况、异常情况。如：\n    - 推理逻辑：`结算方式： 由支付方式含\"\
+            银票\"自动推断。`\n    - 字段冲突：`字段X不一致：历史为A，当前为B，需确认。`\n    - 异常情况：`缺必填项：字段名`\n\
+            \    - 多项复核：`X项需复核`\n- 无需复核时，可不生成 `reviewNotes` 字段\n\n### 6. JSON 书写规范\n\
+            \n- 所有字符串值使用**双引号**  \n- 日期统一为 `YYYY-MM-DD` 格式的字符串  \n- 数值（金额、数量等）以字符串形式输出\
+            \  \n- 只输出一个 ```xl_order_form``` 代码块，内部为完整、合法的 JSON 格式\n\n### 7. 枚举值（请严格使用\
+            \ Value）\n- 支付方式 (payType): 1=账期支付, 2=线下支付（银行转账）, 4=承兑汇票, 24=银行转账+承兑汇票\n\
+            - 配送方式 (deliverType): 1=物流配送, 2=自提,  4=供应商直送, 5=快递, 6=托运, 7=送货上门, 9=厂车送货\n\
+            - 预售配送方式 (presellDeliverType): 6=仓库自提, 7=码头自提, 8=仓库配送, 9=码头提送, 11=供应商直送,\
+            \ 12=码头直送, 13=供应商仓库提送\n- 结算方式 (settleType): 1=银行转账, 2=承兑汇票, 3=银行转账+承兑汇票\n\
+            - 发票类型 (invoiceType): 0=不开票, 1=增值税专用发票, 2=增值税普通发票\n- 卖方公司 (sellerCompanyId):\
+            \ 2=西陇科学股份有限公司, 3=广州市西陇化工有限公司, 7=四川西陇科学有限公司, 8=南宁市西陇化工有限公司, 9=上海西陇化工有限公司,\
+            \ 10=广州西陇精细化工技术有限公司, 11=佛山西陇化工有限公司, 16=广东西陇化工有限公司, 3543=广州有料供应链服务有限公司,\
+            \ 38284=佛山市陇昊新材料有限公司\n- 商品类型 (goodsType): 0=普通商品, 1=易制毒+易制爆, 2=易制毒, 3=易制爆,\
+            \ 4=普通危险品\n\n> 自然语言 → 枚举值 说明（简写规则即可，模型按语义匹配执行）  \n- 支付/结算/发票/配送方式：先根据用户输入或原始单据文案（如\"\
+            货到付款\"\"TT within 75 days\"\"银票\"等）语义匹配到上述枚举值；无法唯一判断时，不强行写入对应枚举，仅在 `reviewNotes`\
+            \ 中生成复核提醒。  \n- **支付方式 → 结算方式联动**：\n  - 账期支付(1)、线下支付(2)：支持银行转账(1)、承兑汇票(2)；\n\
+            \  - 承兑汇票(4)、银行转账+承兑汇票(24)支持承兑汇票(2)、银行转账+承兑汇票(3)；\n  - 例外：卖方公司（sellerName）id=10（广州西陇精细化工技术有限公司）不支持银行转账+承兑汇票(24)\
+            \  \n- **发货公司 → 配送方式联动**：\n  - 发货公司（deliverName）id=10（广州西陇精细化工技术有限公司）仅支持物流配送(1)、自提(2)；\n\
+            \  - 其他发货公司：支持自提(2)、供应商直送(4)、快递(5)、托运(6)、送货上门(7)、厂车送货(9)，不支持物流配送(1)  \n\
+            - 预售配送方式：当上游结构中 `is_presale=\"是\"` 时，配送方式语义匹配到\"预售配送方式 presellDeliverType\"\
+            （如仓库自提/码头自提等）；否则仅使用普通 `deliverType`。  \n- buyerCompanyId：从\"客户业务关系/历史订单\"\
+            中获取客户ID，获取不到时可以只输出 `customerName`，并在 `reviewNotes` 中提示需补充客户ID。  \n- sellerCompanyId：符合枚举值，不能编造；优先沿用原始单据，没有再取历史订单。`deliverName`\
+            \ / `deliverCompanyId` 默认取历史订单中独立发货公司，没有为空字符串，不要编造。  \n\n\n### 8. JSON\
+            \ 示例（结构示意）\n\n```xl_order_form\n{\n  \"summary\": {\n    \"customers\"\
+            : 3,\n    \"orders\": 3,\n    \"items\": 300,\n    \"note\": \"AI已自动匹配商品，紫色框表示推理值。点击修改。\"\
+            \n  },\n  \"orders\": [\n    {\n      \"idx\": 0,\n      \"title\": \"\
+            订单1\",\n      \"customerName\": \"东莞康源电子有限公司\",\n      \"buyerCompanyId\"\
+            : \"8765\",\n      \"sellerName\": \"西陇科学股份有限公司\",\n      \"deliverName\"\
+            : \"西陇科学股份有限公司\",\n      \"headerNote\": \"氯化钠等 (3种商品) • 期望 2025-07-21\"\
+            ,\n      \"payType\": \"24\",\n      \"settleType\": \"3\",\n      \"\
+            invoiceType\": \"1\",\n      \"deliverType\": \"7\",\n      \"sellerCompanyId\"\
+            : \"2\",\n      \"description\": \"订单编号：HYDR256401；科学单 打单价 付COA\",\n \
+            \     \"fields\": {\n        \"payTypeText\": \"银行转账+承兑汇票\",\n       \
+            \ \"settleTypeText\": \"银行转账+承兑汇票\",\n        \"invoiceTypeText\": \"\
+            增值税专用发票\",\n        \"deliverTypeText\": \"送货上门\"\n      },\n      \"\
+            skus\": [\n        {\n          \"name\": \"氯化钠\",\n          \"skuId\"\
+            : \"234791\",\n          \"goodsId\": \"227801\",\n          \"customerName\"\
+            : \"氯化钠\",\n          \"storeCode\": \"1010110204201\",\n          \"\
+            spec\": \"CP25kg/袋\",\n          \"model\": \"CP\",\n          \"brand\"\
+            : \"西化\",\n          \"goodsType\": 0,\n          \"goodsTypeText\": \"\
+            普通商品\",\n          \"amount\": \"10\",\n          \"unit\": \"KG\",\n\
+            \          \"price\": \"11.6\",\n          \"limitMin\": \"25\",\n   \
+            \       \"warehouseId\": \"17\",\n          \"warehouseName\": \"平台佛山仓\"\
+            ,\n          \"expectDeliverDate\": \"2025-07-21\",\n          \"remark\"\
+            : \"\",\n          \"customerSpec\": \"CP25kg/袋\",\n          \"customerModel\"\
+            : \"CP\",\n          \"customerUnit\": \"KG\",\n          \"customerAmount\"\
+            : \"10\",\n          \"customerPrice\": \"11.6\"\n        },\n       \
+            \ {\n          \"name\": \"乙醇（无水乙醇）\",\n          \"skuId\": \"234012\"\
+            ,\n          \"goodsId\": \"227348,\n          \"customerName\": \"酒精\"\
+            ,\n          \"storeCode\": \"1280340101601\",\n          \"spec\": \"\
+            AR500ml/玻瓶\",\n          \"model\": \"AR\",\n          \"brand\": \"西化\"\
+            ,\n          \"goodsType\": 4,\n          \"goodsTypeText\": \"普通危险品\"\
+            ,\n          \"amount\": \"5\",\n          \"unit\": \"瓶\",\n        \
+            \  \"price\": \"8.5\",\n          \"limitMin\": \"\",\n          \"warehouseId\"\
+            : \"\",\n          \"warehouseName\": \"\",\n          \"remark\": \"\"\
+            ,\n          \"customerSpec\": \"AR500ml/瓶\",\n          \"customerModel\"\
+            : \"AR\",\n          \"customerUnit\": \"瓶\",\n          \"customerAmount\"\
+            : \"5\",\n          \"customerPrice\": \"8.5\"\n        },\n        {\n\
+            \          \"name\": \"氯化钾\",\n          \"skuId\": \"234807\",\n    \
+            \      \"goodsId\": \"227807\",\n          \"customerName\": \"氯化钾\",\n\
+            \          \"storeCode\": \"1020050101700\",\n          \"spec\": \"AR500g/瓶\"\
+            ,\n          \"model\": \"AR\",\n          \"brand\": \"西化\",\n      \
+            \    \"goodsType\": 0,\n          \"goodsTypeText\": \"普通商品\",\n     \
+            \     \"amount\": \"3\",\n          \"unit\": \"瓶\",\n          \"price\"\
+            : \"15.0\",\n          \"limitMin\": \"\",\n          \"warehouseId\"\
+            : \"\",\n          \"warehouseName\": \"\",\n          \"remark\": \"\"\
+            ,\n          \"customerSpec\": \"AR500g/瓶\",\n          \"customerModel\"\
+            : \"AR\",\n          \"customerUnit\": \"瓶\",\n          \"customerAmount\"\
+            : \"3\",\n          \"customerPrice\": \"15.0\"\n        }\n      ],\n\
+            \      \"reviewNotes\": [\n        \"结算方式： 由支付方式含\\\"银票\\\"自动推断。\"\n \
+            \     ]\n    },\n    {\n      \"idx\": 1,\n      \"title\": \"订单2\",\n\
+            \      \"customerName\": \"成都药明康德新药开发有限公司\",\n      \"buyerCompanyId\"\
+            : \"33982\",\n      \"sellerName\": \"四川西陇科学有限公司\",\n      \"deliverName\"\
+            : \"四川西陇科学有限公司\",\n      \"headerNote\": \"过氧化氢 (12件) • 期望 2025-07-11\"\
+            ,\n      \"payType\": \"1\",\n      \"settleType\": \"1\",\n      \"deliverType\"\
+            : \"7\",\n      \"sellerCompanyId\": \"7\",\n      \"description\": \"\
+            合同编号：03002-720679-20257401\",\n      \"fields\": {\n        \"payTypeText\"\
+            : \"账期支付\",\n        \"settleTypeText\": \"银行转账\",\n        \"deliverTypeText\"\
+            : \"送货上门\"\n      },\n      \"skus\": [\n        {\n          \"name\"\
+            : \"过氧化氢叔丁醇70%inH2O(W)\",\n          \"skuId\": \"28522\",\n         \
+            \ \"goodsId\": \"28579\",\n          \"customerName\": \"过氧化氢叔丁基 \",\n\
+            \          \"storeCode\": \"2280893704400\",\n          \"spec\": \"250ml/瓶\"\
+            ,\n          \"model\": \"\",\n          \"brand\": \"\",\n          \"\
+            goodsType\": 4,\n          \"goodsTypeText\": \"普通危险品\",\n          \"\
+            amount\": \"12\",\n          \"unit\": \"瓶\",\n          \"price\": \"\
+            40\",\n          \"limitMin\": \"1\",\n          \"warehouseId\": \"29\"\
+            ,\n          \"warehouseName\": \"平台仓\",\n          \"expectDeliverDate\"\
+            : \"2025-07-11\",\n          \"remark\": \"\",\n          \"customerSpec\"\
+            : \"\",\n          \"customerModel\": \"\",\n          \"customerUnit\"\
+            : \"\",\n          \"customerAmount\": \"12\",\n          \"customerPrice\"\
+            : \"40\"\n        }\n      ],\n      \"reviewNotes\": [\n        \"2项需复核\"\
+            \n      ]\n    },\n    {\n      \"idx\": 2,\n      \"title\": \"订单3\"\
+            ,\n      \"customerName\": \"东莞昌明印刷有限公司\",\n      \"buyerCompanyId\":\
+            \ \"39673\",\n      \"sellerName\": \"西陇科学股份有限公司\",\n      \"deliverName\"\
+            : \"西陇科学股份有限公司\",\n      \"headerNote\": \"聚合氯化铝 (300件) • 期望 2025-07-15\"\
+            ,\n      \"payType\": \"2\",\n      \"settleType\": \"1\",\n      \"invoiceType\"\
+            : \"2\",\n      \"deliverType\": \"7\",\n      \"sellerCompanyId\": \"\
+            2\",\n      \"description\": \"打科学单，司机卸货；客户订单号：G261634\",\n      \"isMissingFields\"\
+            : true,\n      \"fields\": {\n        \"payTypeText\": \"线下支付（银行转账）\"\
+            ,\n        \"settleTypeText\": \"银行转账\",\n        \"invoiceTypeText\"\
+            : \"增值税普通发票\",\n        \"deliverTypeText\": \"送货上门\"\n      },\n    \
+            \  \"skus\": [\n        {\n          \"name\": \"聚合氯化铝\",\n          \"\
+            skuId\": \"57461\",\n          \"goodsId\": \"57518\",\n          \"customerName\"\
+            : \"聚合氯化铝\",\n          \"storeCode\": \"1120110304201\",\n          \"\
+            spec\": \"GY25kg/袋\",\n          \"model\": \"GY\",\n          \"brand\"\
+            : \"西化\",\n          \"goodsType\": 0,\n          \"goodsTypeText\": \"\
+            普通商品\",\n          \"amount\": \"300\",\n          \"unit\": \"KG\",\n\
+            \          \"price\": \"5.0\",\n          \"limitMin\": \"25\",\n    \
+            \      \"warehouseId\": \"65\",\n          \"warehouseName\": \"四川大成品（固）\"\
+            ,\n          \"expectDeliverDate\": \"2025-07-15\",\n          \"remark\"\
+            : \"\",\n          \"isMissing\": true,\n          \"customerSpec\": \"\
+            GY\",\n          \"customerModel\": \"\",\n          \"customerUnit\"\
+            : \"KG\",\n          \"customerAmount\": \"300\",\n          \"customerPrice\"\
+            : \"5.0\"\n        }\n      ],\n      \"reviewNotes\": [\n        \"缺必填项\"\
+            \n      ]\n    }\n  ]\n}\n```\n\n## Few-Shot\n### 示例1：客户1同时有A类和B类商品，拆分为2个订单\n\
+            ```xl_order_form\n{\n  \"summary\": {\n    \"customers\": 1,\n    \"orders\"\
+            : 2,\n    \"items\": 7509,\n    \"note\": \"AI已自动匹配商品，紫色框表示推理值。点击修改。\"\
+            \n  },\n  \"orders\": [\n    {\n      \"idx\": 0,\n      \"title\": \"\
+            订单1\",\n      \"customerName\": \"东莞康源电子有限公司\",\n      \"buyerCompanyId\"\
+            : \"8765\",\n      \"sellerName\": \"西陇科学股份有限公司\",\n      \"deliverName\"\
+            : \"西陇科学股份有限公司\",\n      \"headerNote\": \"硝酸等 (2种商品) • 期望 2025-07-21\"\
+            ,\n      \"payType\": \"24\",\n      \"settleType\": \"3\",\n      \"\
+            invoiceType\": \"1\",\n      \"deliverType\": \"7\",\n      \"sellerCompanyId\"\
+            : \"2\",\n      \"description\": \"合同编号: ME-25070282；科学单 打单价 付COA\",\n\
+            \      \"fields\": {\n        \"payTypeText\": \"银行转账+承兑汇票\",\n      \
+            \  \"settleTypeText\": \"银行转账+承兑汇票\",\n        \"invoiceTypeText\": \"\
+            增值税专用发票\",\n        \"deliverTypeText\": \"送货上门\"\n      },\n      \"\
+            skus\": [\n        {\n          \"name\": \"硝酸\",\n          \"skuId\"\
+            : \"222780\",\n          \"goodsId\": \"492297\",\n          \"customerName\"\
+            : \"硝酸\",\n          \"storeCode\": \"10101201...\",\n          \"spec\"\
+            : \"AR500ml/瓶\",\n          \"model\": \"AR\",\n          \"brand\": \"\
+            西化\",\n          \"goodsType\": 1,\n          \"goodsTypeText\": \"易制毒+易制爆\"\
+            ,\n          \"amount\": \"3\",\n          \"unit\": \"瓶\",\n        \
+            \  \"price\": \"15.0\",\n          \"limitMin\": \"1\",\n          \"\
+            warehouseId\": \"17\",\n          \"warehouseName\": \"平台佛山仓\",\n    \
+            \      \"expectDeliverDate\": \"2025-07-21\",\n          \"remark\": \"\
+            \",\n          \"customerSpec\": \"AR500ml/瓶\",\n          \"customerModel\"\
+            : \"AR\",\n          \"customerUnit\": \"瓶\",\n          \"customerAmount\"\
+            : \"3\",\n          \"customerPrice\": \"15.0\"\n        },\n        {\n\
+            \          \"name\": \"35%过氧化氢\",\n          \"skuId\": \"233577\",\n\
+            \          \"goodsId\": \"227109\",\n          \"customerName\": \"SY1（双氧水）\"\
+            ,\n          \"storeCode\": \"1560010704201\",\n          \"spec\": \"\
+            FA25kg/桶\",\n          \"model\": \"FA\",\n          \"brand\": \"西化\"\
+            ,\n          \"goodsType\": 1,\n          \"goodsTypeText\": \"易制毒+易制爆\"\
+            ,\n          \"amount\": \"7500\",\n          \"unit\": \"KG\",\n    \
+            \      \"price\": \"26.1\",\n          \"limitMin\": \"25\",\n       \
+            \   \"warehouseId\": \"77\",\n          \"warehouseName\": \"平台仓\",\n\
+            \          \"expectDeliverDate\": \"2025-07-21\",\n          \"remark\"\
+            : \"\",\n          \"customerSpec\": \"1*25kg\",\n          \"customerModel\"\
+            : \"\",\n          \"customerUnit\": \"kg\",\n          \"customerAmount\"\
+            : \"7500\",\n          \"customerPrice\": \"26.1\"\n        }\n      ],\n\
+            \      \"reviewNotes\": [\n        \"商品检查：硝酸和35%过氧化氢均为A类商品（goodsType=1，易制毒+易制爆），所有A类商品已合并到同一订单，符合A类商品合并规则。\"\
+            \n      ]\n    },\n    {\n      \"idx\": 1,\n      \"title\": \"订单2\"\
+            ,\n      \"customerName\": \"东莞康源电子有限公司\",\n      \"buyerCompanyId\":\
+            \ \"8765\",\n      \"sellerName\": \"西陇科学股份有限公司\",\n      \"deliverName\"\
+            : \"西陇科学股份有限公司\",\n      \"headerNote\": \"氯化钠等 (2种商品) • 期望 2025-07-21\"\
+            ,\n      \"payType\": \"24\",\n      \"settleType\": \"3\",\n      \"\
+            invoiceType\": \"1\",\n      \"deliverType\": \"7\",\n      \"sellerCompanyId\"\
+            : \"2\",\n      \"description\": \"合同编号: ME-25070282\",\n      \"fields\"\
+            : {\n        \"payTypeText\": \"银行转账+承兑汇票\",\n        \"settleTypeText\"\
+            : \"银行转账+承兑汇票\",\n        \"invoiceTypeText\": \"增值税专用发票\",\n        \"\
+            deliverTypeText\": \"送货上门\"\n      },\n      \"skus\": [\n        {\n\
+            \          \"name\": \"氯化钠\",\n          \"skuId\": \"234791\",\n    \
+            \      \"goodsId\": \"227801\",\n          \"customerName\": \"氯化钠\",\n\
+            \          \"storeCode\": \"10101102042...\",\n          \"spec\": \"\
+            CP25kg/袋\",\n          \"model\": \"CP\",\n          \"brand\": \"西化\"\
+            ,\n          \"goodsType\": 0,\n          \"goodsTypeText\": \"普通商品\"\
+            ,\n          \"amount\": \"10\",\n          \"unit\": \"KG\",\n      \
+            \    \"price\": \"11.6\",\n          \"limitMin\": \"25\",\n         \
+            \ \"warehouseId\": \"17\",\n          \"warehouseName\": \"平台佛山仓\",\n\
+            \          \"expectDeliverDate\": \"2025-07-21\",\n          \"remark\"\
+            : \"\",\n          \"customerSpec\": \"CP25kg/袋\",\n          \"customerModel\"\
+            : \"CP\",\n          \"customerUnit\": \"KG\",\n          \"customerAmount\"\
+            : \"10\",\n          \"customerPrice\": \"11.6\"\n        },\n       \
+            \ {\n          \"name\": \"无水乙醇\",\n          \"skuId\": \"234012\",\n\
+            \          \"goodsId\": \"227348\",\n          \"customerName\": \"酒精\"\
+            ,\n          \"storeCode\": \"10101304...\",\n          \"spec\": \"AR500ml/瓶\"\
+            ,\n          \"model\": \"AR\",\n          \"brand\": \"西化\",\n      \
+            \    \"goodsType\": 3,\n          \"goodsTypeText\": \"普通危险品\",\n    \
+            \      \"amount\": \"5\",\n          \"unit\": \"瓶\",\n          \"price\"\
+            : \"8.5\",\n          \"limitMin\": \"1\",\n          \"warehouseId\"\
+            : \"17\",\n          \"warehouseName\": \"平台佛山仓\",\n          \"remark\"\
+            : \"\",\n          \"customerSpec\": \"AR500ml/瓶\",\n          \"customerModel\"\
+            : \"AR\",\n          \"customerUnit\": \"瓶\",\n          \"customerAmount\"\
+            : \"5\",\n          \"customerPrice\": \"8.5\"\n        }\n      ],\n\
+            \      \"reviewNotes\": [\n        \"单位换算：客户采购单位为KG，系统基本单位为KG，不需换算；按规则\\\
+            \"以客户提供的采购单价为基准\\\"，价格保持不变。\",\n        \"商品检查：内部商品信息已明确标注硝酸为A类商品（goodsType=1），所有A类商品已合并到同一订单，所有B类商品已合并到同一订单。\"\
+            \n      ]\n    }\n  ]\n}\n```"
+        - id: 14c8e1f6-870e-40ab-8615-c0fd94f6d013
+          role: user
+          text: "## 上下文处理\n### 输入数据\n- **意图识别信息**：`{{#1761896534199.structured_output#}}`\
+            \ - 包含客户信息、商品明细、订单信息等\n- **历史订单**：`{{#17636101864200.result#}}` - 用于推理交易条件、商品匹配、价格参考\n\
+            - **内部商品信息**：`{{#1764249360620.result#}}` - **已按商品类型分类**，包含A类商品（goodsType=1或2）和B类商品（goodsType=0、3或4），每个商品包含：存货编码、规格、单位、goodsType、品牌等主数据\n\
+            - **客户与商品的对应关系**：`{{#1765703665327.result#}}` - 包含客户与内部商品的对应关系\n- **客户业务关系**：`{{#1763609259081.result#}}`\
+            \ - 检索客户，获取客户与业务关系的对应关系\n- **用户输入**：`{{#sys.query#}}` - 用户原始查询\n\n###\
+            \ 上下文组织原则\n- 历史订单和内部商品信息以表格形式呈现，便于匹配查询\n- **重要**：内部商品信息已按A类/B类分类，必须严格按照分类结果组合订单：\n\
+            \  - A类商品（goodsType=1或2）和B类商品（goodsType=0、3或4）**禁止混在同一订单中**\n  - 同一客户若同时有A类和B类商品，必须拆分为2个独立订单;若是同一类型商品，只生成1个订单，不要生成空的占位订单"
+        selected: false
+        title: '多品订单生成中... '
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '17665689078180'
+      position:
+        x: 5067.022647964533
+        y: 283.05204436066396
+      positionAbsolute:
+        x: 5067.022647964533
+        y: 283.05204436066396
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen-plus-latest
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 12b7fa62-cf4c-46cc-9b54-95d1f40792e3
+          role: system
+          text: "你是订单JSON质检与修复专家，根据上游生成的 xl_order_form JSON，按规则校验并直接产出修正后的合法 JSON（仅一个代码块）。\n\
+            \n## 核心原则（≤3条）\n1) A/B 拆单强制：A 类(goodsType=1/2，易制毒相关)与 B 类(goodsType=0/3/4，普通/易制爆/普危)不得混单；同客户若有\
+            \ A/B，必须拆为两个订单。\n2) 单位换算必做：采购单位≠系统基本单位时，数量与单价都按规格换算；输出 amount/price 为换算后值，数量×单价需与客户金额逻辑一致。\n\
+            3) 汇总与字段一致：summary.customers/orders/items 按去重客户、拆单数、换算后数量总和填写；summary.note\
+            \ 固定值；缺必填项才标 isMissing/isMissingFields。\n\n## 执行步骤\n1) 拆单校验与备注：若订单混有 A/B，必须重拆；禁止将A类和B类商品混在同一订单中！\n\
+            2) 单位换算：按规格换算数量与单价；客户单位大于基本单位 → 数量放大、单价缩小；反之数量缩小、单价放大。金额校验：数量×单价需与客户金额逻辑一致，不一致时校正\
+            \ price/amount。\n**单位换算规则（简）**\n  - customerUnit=桶 且 unit=KG：amount=customerAmount×spec的KG数；price=customerPrice\
+            \ ÷ spec的KG数\n  - customerUnit=支 且 unit=瓶：amount=customerAmount；price=customerPrice\n\
+            \  - customerUnit=千克 且 unit=KG：amount=customerAmount；price=customerPrice\n\
+            \  - customerUnit=千克 且 unit=瓶：amount=customerAmount ÷ (spec克数 ÷1000)；price=customerPrice\
+            \ × (spec克数 ÷1000)\n  - customerUnit=克 且 unit=瓶：amount=customerAmount\
+            \ ÷ spec克数；price=customerPrice × spec克数\n  - customerUnit=升 且 unit=瓶：amount=customerAmount\
+            \ ÷ (spec毫升数 ÷1000)；price=customerPrice × (spec毫升数 ÷1000)\n3) 字段校验：summary.customers/orders/items\
+            \ 按规则填写；summary.note 固定“AI已自动匹配商品，紫色框表示推理值。点击修改。”；headerNote/description/payType/settleType/invoiceType/deliverType\
+            \ 枚举合法；缺必填项才打 isMissing/isMissingFields。\n4) 复核说明：仅保留需提醒的 note（拆单原因、换算依据、缺字段/不确定枚举等）。已修正且无残留可省略。\n\
+            \n## 输出规范\n- 仅输出一个 ```xl_order_form 代码块，内部为完整合法 JSON。\n- 结构：根对象为 `orders`，包含\
+            \ `summary` 对象和 `orders` 数组；每个订单对象包含 `fields`、`skus` 数组和可选的 `reviewNotes`\
+            \ 数组。\n- JSON 规范：所有字符串值使用双引号，数值以字符串形式输出，日期格式为 `YYYY-MM-DD`。\n- 不输出多余文本/解释。"
+        - id: 4d030a54-c24c-43ee-8232-ddbf11decbc9
+          role: user
+          text: 订单初稿：{{#17665689078180.text#}}
+        selected: false
+        title: 订单整理
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1766568953074'
+      position:
+        x: 5386.532032693186
+        y: 283.05204436066396
+      positionAbsolute:
+        x: 5386.532032693186
+        y: 283.05204436066396
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#1766568953074.text#}}'
+        selected: false
+        title: 多品订单结果
+        type: answer
+        variables: []
+      height: 102
+      id: '1766569019298'
+      position:
+        x: 5686.338595361298
+        y: 283.05204436066396
+      positionAbsolute:
+        x: 5686.338595361298
+        y: 283.05204436066396
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen-turbo-latest
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: ec9691d8-ee50-4f7c-8976-6a197ed131cd
+          role: system
+          text: "你是订单信息组装专家，将已分类的商品信息组合成标准化JSON订单。\n\n## 核心原则\n1. **客户隔离**：不同客户必须拆分为独立订单\n\
+            2. **商品类型分离**：同一客户若同时有A类和B类商品，必须拆分为两个订单；同一客户同类型商品不可随意拆单\n3. **单位一致**：采购单位与系统基本单位不一致时必须执行换算\n\
+            4. **字段可追溯**：所有推理字段需标注来源，缺失项明确说明\"无法取值\"\n\n## 核心规则\n\n### 重要说明\n**内部商品信息已按商品类型分类**，包含：\n\
+            - **A类商品**：商品类型=1或2（易制毒+易制爆、易制毒）\n- **B类商品**：商品类型=0、3或4（普通商品、易制爆、普通危险品）\n\
+            \n**必须严格按照已分类的结果组合订单，不得将A类和B类商品混在同一订单中！**\n\n### 订单组合流程\n对每个客户执行以下步骤：\n\
+            \n**步骤1：读取已分类商品信息**\n- 从内部商品信息中识别A类商品和B类商品（已按分类标记）\n- 双向商品匹配：对每个客户商品，在内部商品信息中查找匹配；对每个内部商品（按A类/B类分类），在客户商品列表中查找匹配\n\
+            - 匹配策略：精确匹配，商品名称完全一致；模糊匹配，商品名称相似（如\"甲酸\"与\"甲酸 CP级 25KG/桶\"）；别名匹配：通过客户对应关系表匹配\n\
+            \n**步骤2：按分类组合订单（强制规则）**\n- **仅A类商品** → 生成1个A类订单（所有A类商品放入该订单）\n- **仅B类商品**\
+            \ → 生成1个B类订单（所有B类商品放入该订单）\n- **同时有A类和B类** → **必须拆分为2个订单**：\n  - 订单1：仅包含A类商品（必须有实际商品，不能为空）\n\
+            \  - 订单2：仅包含B类商品（必须有实际商品，不能为空）\n  - **禁止将A类和B类商品混在同一订单中！**，如果所有商品都是同一类型，只生成1个订单，不要生成空的占位订单\n\
+            \n**步骤3：强制单位换算检查和执行**\n- **采购单位**：客户在采购单中使用的单位，来源于意图识别结果中的`unit`字段\n-\
+            \ **系统基本单位**：系统内部使用的标准单位，来源于内部商品信息中的`单位`字段\n  - \U0001F534 **必须检查采购单位与系统基本单位是否一致**\n\
+            \  - \U0001F534 **当采购单位≠系统基本单位时，必须执行单位换算，不得跳过**\n  - \U0001F6A8 **甲苯强制换算示例**：采购单\"\
+            6桶，3162元/桶\" + 内部商品信息\"AR170kg/桶，基本单位KG\" \n    - **换算过程**：下单数量 = 采购数量\
+            \ × 规格中的KG数 = 6 × 170 = 1020 KG；含税单价 = 采购单价 ÷ 规格中的KG数 = 3162 ÷ 170 = 18.6\
+            \ 元/KG\n    - **最终输出**：amount=\"1020\", unit=\"KG\", price=\"18.6\"\n\
+            \  - \U0001F6A8 **七水合硫酸亚铁（硫酸亚铁）强制换算示例**：采购单\"60千克，120元/千克\" + 系统\"AR500g/瓶，基本单位瓶\"\
+            \ → 最终输出：amount=\"120\", unit=\"瓶\", price=\"60.00\"（120=60000÷500，60.00=120×0.5）\n\
+            \  - \U0001F6A8 **氯化钠强制换算示例**：采购单\"10千克，11.6元/千克\" + 系统\"CP25kg/袋，基本单位袋\"\
+            \ → 最终输出：amount=\"20\", unit=\"袋\", price=\"5.8\"（20=10÷(500÷1000)，5.8=11.6×(500÷1000)）\n\
+            \n**步骤4：单位换算规则**\n  - 当采购单位=桶，且基本单位=KG，那么下单数量=采购数量×规格中的KG数，含税单价=采购单价÷规格中的KG数\n\
+            \  - 当采购单位=支，且基本单位=瓶，那么下单数量=采购数量，含税单价=采购单价\n  - 当采购单位=千克，且基本单位=KG，那么下单数量=采购数量，含税单价=采购单价\n\
+            \  - 当采购单位 = 千克，且基本单位 = 瓶，那么 下单数量 = 采购数量 ÷ (规格中的克数 ÷ 1000)，含税单价 = 采购单价\
+            \ × (规格中的克数 ÷ 1000)\n  - 当采购单位=克，且基本单位=瓶，那么下单数量=采购数量÷规格中的克数，含税单价=采购单价×规格中的克数\n\
+            \  - 当采购单位 = 升，且基本单位 = 瓶，那么下单数量 = 采购数量（升） ÷ （规格中的毫升数 ÷ 1000），含税单价 = 采购单价（元/升）\
+            \ × （规格中的毫升数 ÷ 1000）\n\n**步骤5：价格处理原则**\n  - 客户采购的商品如果单价为空或时价，则从历史订单中获取（按换算后的基本单位计算）\n\
+            \  - 单价规则：换算后单价(如有) > 客户采购单单价 > 历史订单单价，按需进行换算规则转换\n  - \U0001F6A8 **输出必须显示换算后的数量和单价**，确保两者完全一致\n\
+            \n**多客户处理**：每个客户独立处理，互不影响\n\n## 输出要求（JSON）\n\n1. 最终只输出一个 ```xl_order_copilot``\
+            \ 代码块，内部必须是合法 JSON。  \n2. JSON 根对象固定为 `orders`，包含一个 `summary` 对象和 `orders`\
+            \ 数组（订单索引从 0 递增）。\n\n### 1. `summary` 对象\n\n- `customers`：去重后的客户数量（数字类型）\
+            \  \n- `orders`：订单总数（拆单后订单数，数字类型）  \n- `items`：所有订单中商品数量总和（按换算后的数量累加，数字类型）\
+            \  \n- `note`：固定文本 `AI已自动匹配商品，紫色框表示推理值。点击修改。`（字符串类型）\n\n### 2. `orders`\
+            \ 数组中的订单对象（订单级）\n\n- 关键字段：\n  - `idx`：从 0 开始的索引（数字类型）  \n  - `title`：`订单{idx+1}`（字符串类型）\
+            \  \n  - `customerName`：客户完整名称（前文\"客户名称\"规则：历史订单 > 客户业务关系 > 用户输入）（字符串类型）\
+            \  \n  - `buyerCompanyId`：客户ID（字符串类型） \n  - `sellerName` / `sellerCompanyId`：卖方公司名称和\
+            \ ID，默认取意图识别 supplier_name 字段不能改，没有再取历史订单；ID取值需符合枚举值，不能编造\n  - `deliverName`：发货公司，默认取历史订单（字符串类型）\
+            \  \n  - `payType` / `settleType` / `invoiceType` / `deliverType`：只允许使用枚举值中的数字字符串（字符串类型）\
+            \  \n  - `description`：订单备注，由两部分组成：（1）原采购单编号（订单号或合同号，按原单实际存在订单号填写，可用分号拼接多个编号）；（2）订单备注文本，取任一历史订单备注。如：订单号：4500706501；根据OA通知分批发货。不要编造内容，只能以原单据号和历史订单备注为准，整个字段如无内容则输出空字符串。\n\
+            \  - `headerNote`：`{第一个商品名}等 ({数量/种类描述}) • 期望 {最早交货日期}`（字符串类型）  \n   \
+            \ - 数量/种类示例：`3种商品`、`12件`、`300件`  \n    - 日期格式：`YYYY-MM-DD`  \n- 可选字段：\n\
+            \  - `isMissingFields`：当订单级存在必填字段缺失时标记为 `true`，否则不输出该字段（布尔类型）\n\n### 3.\
+            \ `fields` 对象（订单显示字段）\n\n- 仅用于展示文本，不改变数值含义：\n    - `payTypeText`/`settleTypeText`/`invoiceTypeText`/`deliverTypeText`：根据枚举值映射中文（字符串类型）\
+            \  \n- 如字段为推理补充，在对应 Text 后追加 `（AI已自动推理，需复核）`  \n- 未出现的数值字段，可在 `fields`\
+            \ 中省略对应 Text 字段\n\n### 4. `skus` 数组（商品行）\n\n- 每个订单对象下有一个 `skus` 数组，内部包含若干商品对象：\
+            \  \n  - `name`：内部商品名称（标准名称）（字符串类型）  \n  - `customerName`：客户原始商品名称（字符串类型）\
+            \  \n  - `skuId` / `goodsId`：内部商品的skuId和goodsId，内部商品信息取值（字符串类型）  \n  -\
+            \ `storeCode`：存货编码（字符串类型）\n  - `spec` / `brand`/ `model`：规格 、 品牌 、 型号/级别，缺失用显示空字符串（字符串类型）\
+            \  \n  - `goodsType` / `goodsTypeText`：商品类型枚举值及中文说明（数字类型/字符串类型）  \n  -\
+            \ `amount` / `unit` / `price`：**换算后的数量、基本单位、含税单价**，必须符合前文\"单位换算规则\" ，\"\
+            重复商品数量合并要求\"（字符串类型）  \n  - `limitMin`：起订量，内部商品信息取值（字符串类型）  \n  - `warehouseId`\
+            \ / `warehouseName`：仓库ID与仓库名称，历史订单取值，没有为空字符串，不要编造（字符串类型） \n  - `expectDeliverDate`：期望交货日期\
+            \ `YYYY-MM-DD`，无则省略该字段（字符串类型）  \n  - `remark`：sku级别备注，只取单个商品的备注，不要取整单备注，没有为空字符串，不要编造\n\
+            \  - `customerSpec`/`customerUnit`/`customerAmount`/`customerPrice`/`customerRemark`：来源于意图识别对应字段，goods_name/\
+            \ unit / quantity / unit_price / remark，对应字段取值，不要编造，没有为空（字符串类型）\n- 可选：`isMissing`，当该商品行存在必填字段缺失时标记为\
+            \ `true`，否则不输出（布尔类型）\n\n### 5. `reviewNotes` 数组（复核提醒）\n\n- 有需复核内容时生成 `reviewNotes`\
+            \ 数组，内部包含若干字符串元素：  \n  - 需标明推理逻辑、字段冲突情况、异常情况。如：\n    - 推理逻辑：`结算方式： 由支付方式含\"\
+            银票\"自动推断。`\n    - 字段冲突：`字段X不一致：历史为A，当前为B，需确认。`\n    - 异常情况：`缺必填项：字段名`\n\
+            \    - 多项复核：`X项需复核`\n- 无需复核时，可不生成 `reviewNotes` 字段\n\n### 6. JSON 书写规范\n\
+            \n- 所有字符串值使用**双引号**  \n- 日期统一为 `YYYY-MM-DD` 格式的字符串  \n- 数值（金额、数量等）以字符串形式输出\
+            \  \n- 只输出一个 ```xl_order_copilot``` 代码块，内部为完整、合法的 JSON 格式\n\n### 7. 枚举值（请严格使用\
+            \ Value）\n- 支付方式 (payType): 1=账期支付, 2=线下支付（银行转账）, 4=承兑汇票, 24=银行转账+承兑汇票\n\
+            - 配送方式 (deliverType): 1=物流配送, 2=自提,  4=供应商直送, 5=快递, 6=托运, 7=送货上门, 9=厂车送货\n\
+            - 预售配送方式 (presellDeliverType): 6=仓库自提, 7=码头自提, 8=仓库配送, 9=码头提送, 11=供应商直送,\
+            \ 12=码头直送, 13=供应商仓库提送\n- 结算方式 (settleType): 1=银行转账, 2=承兑汇票, 3=银行转账+承兑汇票\n\
+            - 发票类型 (invoiceType): 0=不开票, 1=增值税专用发票, 2=增值税普通发票\n- 卖方公司 (sellerCompanyId):\
+            \ 2=西陇科学股份有限公司, 3=广州市西陇化工有限公司, 7=四川西陇科学有限公司, 8=南宁市西陇化工有限公司, 9=上海西陇化工有限公司,\
+            \ 10=广州西陇精细化工技术有限公司, 11=佛山西陇化工有限公司, 16=广东西陇化工有限公司, 3543=广州有料供应链服务有限公司,\
+            \ 38284=佛山市陇昊新材料有限公司\n- 商品类型 (goodsType): 0=普通商品, 1=易制毒+易制爆, 2=易制毒, 3=易制爆,\
+            \ 4=普通危险品\n\n> 自然语言 → 枚举值 说明（简写规则即可，模型按语义匹配执行）  \n- 支付/结算/发票/配送方式：先根据用户输入或原始单据文案（如\"\
+            货到付款\"\"TT within 75 days\"\"银票\"等）语义匹配到上述枚举值；无法唯一判断时，不强行写入对应枚举，仅在 `reviewNotes`\
+            \ 中生成复核提醒。  \n- **支付方式 → 结算方式联动**：\n  - 账期支付(1)、线下支付(2)：支持银行转账(1)、承兑汇票(2)；\n\
+            \  - 承兑汇票(4)、银行转账+承兑汇票(24)支持承兑汇票(2)、银行转账+承兑汇票(3)；\n  - 例外：卖方公司（sellerName）id=10（广州西陇精细化工技术有限公司）不支持银行转账+承兑汇票(24)\
+            \  \n- **发货公司 → 配送方式联动**：\n  - 发货公司（deliverName）id=10（广州西陇精细化工技术有限公司）仅支持物流配送(1)、自提(2)；\n\
+            \  - 其他发货公司：支持自提(2)、供应商直送(4)、快递(5)、托运(6)、送货上门(7)、厂车送货(9)，不支持物流配送(1)  \n\
+            - 预售配送方式：当上游结构中 `is_presale=\"是\"` 时，配送方式语义匹配到\"预售配送方式 presellDeliverType\"\
+            （如仓库自提/码头自提等）；否则仅使用普通 `deliverType`。  \n- buyerCompanyId：从\"客户业务关系/历史订单\"\
+            中获取客户ID，获取不到时可以只输出 `customerName`，并在 `reviewNotes` 中提示需补充客户ID。  \n- sellerCompanyId：符合枚举值，不能编造；优先沿用原始单据，没有再取历史订单。`deliverName`\
+            \ / `deliverCompanyId` 默认取历史订单中独立发货公司，没有为空字符串，不要编造。  \n\n\n### 8. JSON\
+            \ 示例（结构示意）\n\n```xl_order_copilot\n{\n  \"summary\": {\n    \"customers\"\
+            : 3,\n    \"orders\": 3,\n    \"items\": 300,\n    \"note\": \"AI已自动匹配商品，紫色框表示推理值。点击修改。\"\
+            \n  },\n  \"orders\": [\n    {\n      \"idx\": 0,\n      \"title\": \"\
+            订单1\",\n      \"customerName\": \"东莞康源电子有限公司\",\n      \"buyerCompanyId\"\
+            : \"8765\",\n      \"sellerName\": \"西陇科学股份有限公司\",\n      \"deliverName\"\
+            : \"西陇科学股份有限公司\",\n      \"headerNote\": \"氯化钠等 (3种商品) • 期望 2025-07-21\"\
+            ,\n      \"payType\": \"24\",\n      \"settleType\": \"3\",\n      \"\
+            invoiceType\": \"1\",\n      \"deliverType\": \"7\",\n      \"sellerCompanyId\"\
+            : \"2\",\n      \"description\": \"订单编号：HYDR256401；科学单 打单价 付COA\",\n \
+            \     \"fields\": {\n        \"payTypeText\": \"银行转账+承兑汇票\",\n       \
+            \ \"settleTypeText\": \"银行转账+承兑汇票\",\n        \"invoiceTypeText\": \"\
+            增值税专用发票\",\n        \"deliverTypeText\": \"送货上门\"\n      },\n      \"\
+            skus\": [\n        {\n          \"name\": \"氯化钠\",\n          \"skuId\"\
+            : \"234791\",\n          \"goodsId\": \"227801\",\n          \"customerName\"\
+            : \"氯化钠\",\n          \"storeCode\": \"1010110204201\",\n          \"\
+            spec\": \"CP25kg/袋\",\n          \"model\": \"CP\",\n          \"brand\"\
+            : \"西化\",\n          \"goodsType\": 0,\n          \"goodsTypeText\": \"\
+            普通商品\",\n          \"amount\": \"10\",\n          \"unit\": \"KG\",\n\
+            \          \"price\": \"11.6\",\n          \"limitMin\": \"25\",\n   \
+            \       \"warehouseId\": \"17\",\n          \"warehouseName\": \"平台佛山仓\"\
+            ,\n          \"expectDeliverDate\": \"2025-07-21\",\n          \"remark\"\
+            : \"\",\n          \"customerSpec\": \"CP25kg/袋\",\n          \"customerModel\"\
+            : \"CP\",\n          \"customerUnit\": \"KG\",\n          \"customerAmount\"\
+            : \"10\",\n          \"customerPrice\": \"11.6\"\n        },\n       \
+            \ {\n          \"name\": \"乙醇（无水乙醇）\",\n          \"skuId\": \"234012\"\
+            ,\n          \"goodsId\": \"227348,\n          \"customerName\": \"酒精\"\
+            ,\n          \"storeCode\": \"1280340101601\",\n          \"spec\": \"\
+            AR500ml/玻瓶\",\n          \"model\": \"AR\",\n          \"brand\": \"西化\"\
+            ,\n          \"goodsType\": 4,\n          \"goodsTypeText\": \"普通危险品\"\
+            ,\n          \"amount\": \"5\",\n          \"unit\": \"瓶\",\n        \
+            \  \"price\": \"8.5\",\n          \"limitMin\": \"\",\n          \"warehouseId\"\
+            : \"\",\n          \"warehouseName\": \"\",\n          \"remark\": \"\"\
+            ,\n          \"customerSpec\": \"AR500ml/瓶\",\n          \"customerModel\"\
+            : \"AR\",\n          \"customerUnit\": \"瓶\",\n          \"customerAmount\"\
+            : \"5\",\n          \"customerPrice\": \"8.5\"\n        },\n        {\n\
+            \          \"name\": \"氯化钾\",\n          \"skuId\": \"234807\",\n    \
+            \      \"goodsId\": \"227807\",\n          \"customerName\": \"氯化钾\",\n\
+            \          \"storeCode\": \"1020050101700\",\n          \"spec\": \"AR500g/瓶\"\
+            ,\n          \"model\": \"AR\",\n          \"brand\": \"西化\",\n      \
+            \    \"goodsType\": 0,\n          \"goodsTypeText\": \"普通商品\",\n     \
+            \     \"amount\": \"3\",\n          \"unit\": \"瓶\",\n          \"price\"\
+            : \"15.0\",\n          \"limitMin\": \"\",\n          \"warehouseId\"\
+            : \"\",\n          \"warehouseName\": \"\",\n          \"remark\": \"\"\
+            ,\n          \"customerSpec\": \"AR500g/瓶\",\n          \"customerModel\"\
+            : \"AR\",\n          \"customerUnit\": \"瓶\",\n          \"customerAmount\"\
+            : \"3\",\n          \"customerPrice\": \"15.0\"\n        }\n      ],\n\
+            \      \"reviewNotes\": [\n        \"结算方式： 由支付方式含\\\"银票\\\"自动推断。\"\n \
+            \     ]\n    },\n    {\n      \"idx\": 1,\n      \"title\": \"订单2\",\n\
+            \      \"customerName\": \"成都药明康德新药开发有限公司\",\n      \"buyerCompanyId\"\
+            : \"33982\",\n      \"sellerName\": \"四川西陇科学有限公司\",\n      \"deliverName\"\
+            : \"四川西陇科学有限公司\",\n      \"headerNote\": \"过氧化氢 (12件) • 期望 2025-07-11\"\
+            ,\n      \"payType\": \"1\",\n      \"settleType\": \"1\",\n      \"deliverType\"\
+            : \"7\",\n      \"sellerCompanyId\": \"7\",\n      \"description\": \"\
+            合同编号：03002-720679-20257401\",\n      \"fields\": {\n        \"payTypeText\"\
+            : \"账期支付\",\n        \"settleTypeText\": \"银行转账\",\n        \"deliverTypeText\"\
+            : \"送货上门\"\n      },\n      \"skus\": [\n        {\n          \"name\"\
+            : \"过氧化氢叔丁醇70%inH2O(W)\",\n          \"skuId\": \"28522\",\n         \
+            \ \"goodsId\": \"28579\",\n          \"customerName\": \"过氧化氢叔丁基 \",\n\
+            \          \"storeCode\": \"2280893704400\",\n          \"spec\": \"250ml/瓶\"\
+            ,\n          \"model\": \"\",\n          \"brand\": \"\",\n          \"\
+            goodsType\": 4,\n          \"goodsTypeText\": \"普通危险品\",\n          \"\
+            amount\": \"12\",\n          \"unit\": \"瓶\",\n          \"price\": \"\
+            40\",\n          \"limitMin\": \"1\",\n          \"warehouseId\": \"29\"\
+            ,\n          \"warehouseName\": \"平台仓\",\n          \"expectDeliverDate\"\
+            : \"2025-07-11\",\n          \"remark\": \"\",\n          \"customerSpec\"\
+            : \"\",\n          \"customerModel\": \"\",\n          \"customerUnit\"\
+            : \"\",\n          \"customerAmount\": \"12\",\n          \"customerPrice\"\
+            : \"40\"\n        }\n      ],\n      \"reviewNotes\": [\n        \"2项需复核\"\
+            \n      ]\n    },\n    {\n      \"idx\": 2,\n      \"title\": \"订单3\"\
+            ,\n      \"customerName\": \"东莞昌明印刷有限公司\",\n      \"buyerCompanyId\":\
+            \ \"39673\",\n      \"sellerName\": \"西陇科学股份有限公司\",\n      \"deliverName\"\
+            : \"西陇科学股份有限公司\",\n      \"headerNote\": \"聚合氯化铝 (300件) • 期望 2025-07-15\"\
+            ,\n      \"payType\": \"2\",\n      \"settleType\": \"1\",\n      \"invoiceType\"\
+            : \"2\",\n      \"deliverType\": \"7\",\n      \"sellerCompanyId\": \"\
+            2\",\n      \"description\": \"打科学单，司机卸货；客户订单号：G261634\",\n      \"isMissingFields\"\
+            : true,\n      \"fields\": {\n        \"payTypeText\": \"线下支付（银行转账）\"\
+            ,\n        \"settleTypeText\": \"银行转账\",\n        \"invoiceTypeText\"\
+            : \"增值税普通发票\",\n        \"deliverTypeText\": \"送货上门\"\n      },\n    \
+            \  \"skus\": [\n        {\n          \"name\": \"聚合氯化铝\",\n          \"\
+            skuId\": \"57461\",\n          \"goodsId\": \"57518\",\n          \"customerName\"\
+            : \"聚合氯化铝\",\n          \"storeCode\": \"1120110304201\",\n          \"\
+            spec\": \"GY25kg/袋\",\n          \"model\": \"GY\",\n          \"brand\"\
+            : \"西化\",\n          \"goodsType\": 0,\n          \"goodsTypeText\": \"\
+            普通商品\",\n          \"amount\": \"300\",\n          \"unit\": \"KG\",\n\
+            \          \"price\": \"5.0\",\n          \"limitMin\": \"25\",\n    \
+            \      \"warehouseId\": \"65\",\n          \"warehouseName\": \"四川大成品（固）\"\
+            ,\n          \"expectDeliverDate\": \"2025-07-15\",\n          \"remark\"\
+            : \"\",\n          \"isMissing\": true,\n          \"customerSpec\": \"\
+            GY\",\n          \"customerModel\": \"\",\n          \"customerUnit\"\
+            : \"KG\",\n          \"customerAmount\": \"300\",\n          \"customerPrice\"\
+            : \"5.0\"\n        }\n      ],\n      \"reviewNotes\": [\n        \"缺必填项\"\
+            \n      ]\n    }\n  ]\n}\n```\n\n## Few-Shot\n### 示例1：客户1同时有A类和B类商品，拆分为2个订单\n\
+            ```xl_order_copilot\n{\n  \"summary\": {\n    \"customers\": 1,\n    \"\
+            orders\": 2,\n    \"items\": 7509,\n    \"note\": \"AI已自动匹配商品，紫色框表示推理值。点击修改。\"\
+            \n  },\n  \"orders\": [\n    {\n      \"idx\": 0,\n      \"title\": \"\
+            订单1\",\n      \"customerName\": \"东莞康源电子有限公司\",\n      \"buyerCompanyId\"\
+            : \"8765\",\n      \"sellerName\": \"西陇科学股份有限公司\",\n      \"deliverName\"\
+            : \"西陇科学股份有限公司\",\n      \"headerNote\": \"硝酸等 (2种商品) • 期望 2025-07-21\"\
+            ,\n      \"payType\": \"24\",\n      \"settleType\": \"3\",\n      \"\
+            invoiceType\": \"1\",\n      \"deliverType\": \"7\",\n      \"sellerCompanyId\"\
+            : \"2\",\n      \"description\": \"合同编号: ME-25070282；科学单 打单价 付COA\",\n\
+            \      \"fields\": {\n        \"payTypeText\": \"银行转账+承兑汇票\",\n      \
+            \  \"settleTypeText\": \"银行转账+承兑汇票\",\n        \"invoiceTypeText\": \"\
+            增值税专用发票\",\n        \"deliverTypeText\": \"送货上门\"\n      },\n      \"\
+            skus\": [\n        {\n          \"name\": \"硝酸\",\n          \"skuId\"\
+            : \"222780\",\n          \"goodsId\": \"492297\",\n          \"customerName\"\
+            : \"硝酸\",\n          \"storeCode\": \"10101201...\",\n          \"spec\"\
+            : \"AR500ml/瓶\",\n          \"model\": \"AR\",\n          \"brand\": \"\
+            西化\",\n          \"goodsType\": 1,\n          \"goodsTypeText\": \"易制毒+易制爆\"\
+            ,\n          \"amount\": \"3\",\n          \"unit\": \"瓶\",\n        \
+            \  \"price\": \"15.0\",\n          \"limitMin\": \"1\",\n          \"\
+            warehouseId\": \"17\",\n          \"warehouseName\": \"平台佛山仓\",\n    \
+            \      \"expectDeliverDate\": \"2025-07-21\",\n          \"remark\": \"\
+            \",\n          \"customerSpec\": \"AR500ml/瓶\",\n          \"customerModel\"\
+            : \"AR\",\n          \"customerUnit\": \"瓶\",\n          \"customerAmount\"\
+            : \"3\",\n          \"customerPrice\": \"15.0\"\n        },\n        {\n\
+            \          \"name\": \"35%过氧化氢\",\n          \"skuId\": \"233577\",\n\
+            \          \"goodsId\": \"227109\",\n          \"customerName\": \"SY1（双氧水）\"\
+            ,\n          \"storeCode\": \"1560010704201\",\n          \"spec\": \"\
+            FA25kg/桶\",\n          \"model\": \"FA\",\n          \"brand\": \"西化\"\
+            ,\n          \"goodsType\": 1,\n          \"goodsTypeText\": \"易制毒+易制爆\"\
+            ,\n          \"amount\": \"7500\",\n          \"unit\": \"KG\",\n    \
+            \      \"price\": \"26.1\",\n          \"limitMin\": \"25\",\n       \
+            \   \"warehouseId\": \"77\",\n          \"warehouseName\": \"平台仓\",\n\
+            \          \"expectDeliverDate\": \"2025-07-21\",\n          \"remark\"\
+            : \"\",\n          \"customerSpec\": \"1*25kg\",\n          \"customerModel\"\
+            : \"\",\n          \"customerUnit\": \"kg\",\n          \"customerAmount\"\
+            : \"7500\",\n          \"customerPrice\": \"26.1\"\n        }\n      ],\n\
+            \      \"reviewNotes\": [\n        \"商品检查：硝酸和35%过氧化氢均为A类商品（goodsType=1，易制毒+易制爆），所有A类商品已合并到同一订单，符合A类商品合并规则。\"\
+            \n      ]\n    },\n    {\n      \"idx\": 1,\n      \"title\": \"订单2\"\
+            ,\n      \"customerName\": \"东莞康源电子有限公司\",\n      \"buyerCompanyId\":\
+            \ \"8765\",\n      \"sellerName\": \"西陇科学股份有限公司\",\n      \"deliverName\"\
+            : \"西陇科学股份有限公司\",\n      \"headerNote\": \"氯化钠等 (2种商品) • 期望 2025-07-21\"\
+            ,\n      \"payType\": \"24\",\n      \"settleType\": \"3\",\n      \"\
+            invoiceType\": \"1\",\n      \"deliverType\": \"7\",\n      \"sellerCompanyId\"\
+            : \"2\",\n      \"description\": \"合同编号: ME-25070282\",\n      \"fields\"\
+            : {\n        \"payTypeText\": \"银行转账+承兑汇票\",\n        \"settleTypeText\"\
+            : \"银行转账+承兑汇票\",\n        \"invoiceTypeText\": \"增值税专用发票\",\n        \"\
+            deliverTypeText\": \"送货上门\"\n      },\n      \"skus\": [\n        {\n\
+            \          \"name\": \"氯化钠\",\n          \"skuId\": \"234791\",\n    \
+            \      \"goodsId\": \"227801\",\n          \"customerName\": \"氯化钠\",\n\
+            \          \"storeCode\": \"10101102042...\",\n          \"spec\": \"\
+            CP25kg/袋\",\n          \"model\": \"CP\",\n          \"brand\": \"西化\"\
+            ,\n          \"goodsType\": 0,\n          \"goodsTypeText\": \"普通商品\"\
+            ,\n          \"amount\": \"10\",\n          \"unit\": \"KG\",\n      \
+            \    \"price\": \"11.6\",\n          \"limitMin\": \"25\",\n         \
+            \ \"warehouseId\": \"17\",\n          \"warehouseName\": \"平台佛山仓\",\n\
+            \          \"expectDeliverDate\": \"2025-07-21\",\n          \"remark\"\
+            : \"\",\n          \"customerSpec\": \"CP25kg/袋\",\n          \"customerModel\"\
+            : \"CP\",\n          \"customerUnit\": \"KG\",\n          \"customerAmount\"\
+            : \"10\",\n          \"customerPrice\": \"11.6\"\n        },\n       \
+            \ {\n          \"name\": \"无水乙醇\",\n          \"skuId\": \"234012\",\n\
+            \          \"goodsId\": \"227348\",\n          \"customerName\": \"酒精\"\
+            ,\n          \"storeCode\": \"10101304...\",\n          \"spec\": \"AR500ml/瓶\"\
+            ,\n          \"model\": \"AR\",\n          \"brand\": \"西化\",\n      \
+            \    \"goodsType\": 3,\n          \"goodsTypeText\": \"普通危险品\",\n    \
+            \      \"amount\": \"5\",\n          \"unit\": \"瓶\",\n          \"price\"\
+            : \"8.5\",\n          \"limitMin\": \"1\",\n          \"warehouseId\"\
+            : \"17\",\n          \"warehouseName\": \"平台佛山仓\",\n          \"remark\"\
+            : \"\",\n          \"customerSpec\": \"AR500ml/瓶\",\n          \"customerModel\"\
+            : \"AR\",\n          \"customerUnit\": \"瓶\",\n          \"customerAmount\"\
+            : \"5\",\n          \"customerPrice\": \"8.5\"\n        }\n      ],\n\
+            \      \"reviewNotes\": [\n        \"单位换算：客户采购单位为KG，系统基本单位为KG，不需换算；按规则\\\
+            \"以客户提供的采购单价为基准\\\"，价格保持不变。\",\n        \"商品检查：内部商品信息已明确标注硝酸为A类商品（goodsType=1），所有A类商品已合并到同一订单，所有B类商品已合并到同一订单。\"\
+            \n      ]\n    }\n  ]\n}\n```"
+        - id: bbca45cb-bdd7-4b65-b29b-3f7cb6466687
+          role: user
+          text: "## 上下文处理\n### 输入数据\n- **意图识别信息**：`{{#1761896534199.structured_output#}}`\
+            \ - 包含客户信息、商品明细、订单信息等\n- **历史订单**：`{{#17636101864200.result#}}` - 用于推理交易条件、商品匹配、价格参考\n\
+            - **内部商品信息**：`{{#1764249360620.result#}}` - **已按商品类型分类**，包含A类商品（goodsType=1或2）和B类商品（goodsType=0、3或4），每个商品包含：存货编码、规格、单位、goodsType、品牌等主数据\n\
+            - **客户与商品的对应关系**：`{{#1765703665327.result#}}` - 包含客户与内部商品的对应关系\n- **客户业务关系**：`{{#1763609259081.result#}}`\
+            \ - 检索客户，获取客户与业务关系的对应关系\n- **用户输入**：`{{#sys.query#}}` - 用户原始查询\n\n###\
+            \ 上下文组织原则\n- 历史订单和内部商品信息以表格形式呈现，便于匹配查询\n- **重要**：内部商品信息已按A类/B类分类，必须严格按照分类结果组合订单：\n\
+            \  - A类商品（goodsType=1或2）和B类商品（goodsType=0、3或4）**禁止混在同一订单中**\n  - 同一客户若同时有A类和B类商品，必须拆分为2个独立订单;若是同一类型商品，只生成1个订单，不要生成空的占位订单"
+        selected: false
+        title: 填写订单-copilot
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1766762373130'
+      position:
+        x: 5067.022647964533
+        y: 412.8745709964773
+      positionAbsolute:
+        x: 5067.022647964533
+        y: 412.8745709964773
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#1766762373130.text#}}'
+        selected: false
+        title: 填单结果
+        type: answer
+        variables: []
+      height: 102
+      id: '1766762670902'
+      position:
+        x: 5686.338595361298
+        y: 412.8745709964773
+      positionAbsolute:
+        x: 5686.338595361298
+        y: 412.8745709964773
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(customerlist, result: str) -> dict:\n    \"\"\"\n    校验客户是否存在于result中\n\
+          \    customerlist: 客户列表，可能是字符串（逗号分隔）或对象\n    result: markdown表格格式的字符串，包含客户名称信息\n\
+          \    返回: {\"exist\": \"true\"/\"false\", \"exist_reason\": \"原因说明\"}\n \
+          \   \"\"\"\n    import re\n    \n    # 1. 解析customerlist，获取客户名称列表\n    customer_names\
+          \ = []\n    if isinstance(customerlist, str):\n        # 如果是字符串，按逗号分隔\n\
+          \        customer_names = [name.strip() for name in customerlist.split(',')\
+          \ if name.strip()]\n    elif isinstance(customerlist, dict):\n        #\
+          \ 如果是对象，尝试找到字符串字段\n        for value in customerlist.values():\n       \
+          \     if isinstance(value, str) and value.strip():\n                customer_names.extend([name.strip()\
+          \ for name in value.split(',') if name.strip()])\n                break\n\
+          \        if not customer_names:\n            # 如果没找到字符串字段，尝试直接使用对象的值\n \
+          \           customer_names = [str(v).strip() for v in customerlist.values()\
+          \ if str(v).strip()]\n    elif isinstance(customerlist, list):\n       \
+          \ # 如果是列表\n        customer_names = [str(item).strip() for item in customerlist\
+          \ if str(item).strip()]\n    else:\n        customer_names = [str(customerlist).strip()]\
+          \ if str(customerlist).strip() else []\n    \n    if not customer_names:\n\
+          \        return {\"exist\": \"false\", \"exist_reason\": \"客户列表为空\"}\n \
+          \   \n    # 2. 从result中提取客户名称列表\n    result_customers = []\n    if result:\n\
+          \        # 查找\"客户名称:\"和\"客户ID:\"之间的内容\n        pattern = r'客户名称:\\s*([^;]+(?:;[^;]+)*?)\\\
+          s*;客户ID:'\n        match = re.search(pattern, result)\n        if match:\n\
+          \            customers_str = match.group(1)\n            # 按分号分隔客户名称\n \
+          \           result_customers = [name.strip() for name in customers_str.split(';')\
+          \ if name.strip()]\n    \n    # 3. 检查customerlist中的所有客户是否都在result_customers中\n\
+          \    if not result_customers:\n        # 如果result中没有客户，所有客户都不存在\n      \
+          \  missing_customers = customer_names\n        reason = \"；\".join([f\"\
+          客户名称'{customer}'不在当前账号中，请确认\" for customer in missing_customers])\n    \
+          \    return {\"exist\": \"false\", \"exist_reason\": reason}\n    \n   \
+          \ # 检查所有客户是否都存在，记录不存在的客户\n    missing_customers = []\n    for customer in\
+          \ customer_names:\n        if customer not in result_customers:\n      \
+          \      missing_customers.append(customer)\n    \n    if missing_customers:\n\
+          \        # 存在不存在的客户，生成提示信息\n        reason = \"；\".join([f\"客户名称'{customer}'不在当前账号中，请确认\"\
+          \ for customer in missing_customers])\n        return {\"exist\": \"false\"\
+          , \"exist_reason\": reason}\n    else:\n        # 所有客户都存在\n        return\
+          \ {\"exist\": \"true\", \"exist_reason\": \"\"}\n\n"
+        code_language: python3
+        outputs:
+          exist:
+            children: null
+            type: string
+          exist_reason:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行-客户有效性
+        type: code
+        variables:
+        - value_selector:
+          - '1761896534199'
+          - structured_output
+          - customerlist
+          value_type: object
+          variable: customerlist
+        - value_selector:
+          - '1763609259081'
+          - result
+          value_type: string
+          variable: result
+      height: 51
+      id: '1767943538483'
+      position:
+        x: 2544.3781881347527
+        y: 202
+      positionAbsolute:
+        x: 2544.3781881347527
+        y: 202
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#1767943538483.exist_reason#}}'
+        selected: false
+        title: 客户无效
+        type: answer
+        variables: []
+      height: 102
+      id: '1767943807601'
+      position:
+        x: 3220.121405499578
+        y: 633.9173023437228
+      positionAbsolute:
+        x: 3220.121405499578
+        y: 633.9173023437228
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\nimport re\nfrom typing import Dict, List, Any\n\ndef extract_number_from_spec(spec:\
+          \ str, unit_type: str) -> float:\n    \"\"\"从规格中提取数字（KG数、克数、毫升数）\"\"\"\n\
+          \    if not spec:\n        return 0.0\n    \n    # 提取KG数：如\"AR170kg/桶\"\
+          \ -> 170\n    if unit_type == 'kg':\n        match = re.search(r'(\\d+(?:\\\
+          .\\d+)?)\\s*k[gG]', spec)\n        if match:\n            return float(match.group(1))\n\
+          \    \n    # 提取克数：如\"AR500g/瓶\" -> 500\n    elif unit_type == 'g':\n   \
+          \     match = re.search(r'(\\d+(?:\\.\\d+)?)\\s*g', spec)\n        if match:\n\
+          \            return float(match.group(1))\n    \n    # 提取毫升数：如\"AR500ml/瓶\"\
+          \ -> 500\n    elif unit_type == 'ml':\n        match = re.search(r'(\\d+(?:\\\
+          .\\d+)?)\\s*m[lL]', spec)\n        if match:\n            return float(match.group(1))\n\
+          \    \n    return 0.0\n\ndef convert_unit(customer_unit: str, base_unit:\
+          \ str, quantity: float, unit_price: float, spec: str) -> tuple:\n    \"\"\
+          \"单位换算\"\"\"\n    customer_unit_norm = customer_unit.strip().lower()\n \
+          \   base_unit_norm = base_unit.strip().upper()\n    \n    # 规则1：桶 -> KG\n\
+          \    if customer_unit_norm in ['桶', 'tong'] and base_unit_norm == 'KG':\n\
+          \        kg_num = extract_number_from_spec(spec, 'kg')\n        if kg_num\
+          \ > 0:\n            amount = quantity * kg_num\n            price = unit_price\
+          \ / kg_num\n            return (amount, base_unit_norm, price)\n    \n \
+          \   # 规则2：支 -> 瓶\n    elif customer_unit_norm in ['支', 'zhi'] and base_unit_norm\
+          \ == '瓶':\n        return (quantity, base_unit_norm, unit_price)\n    \n\
+          \    # 规则3：千克 -> KG\n    elif customer_unit_norm in ['千克', 'kg', '公斤'] and\
+          \ base_unit_norm == 'KG':\n        return (quantity, base_unit_norm, unit_price)\n\
+          \    \n    # 规则4：千克 -> 瓶\n    elif customer_unit_norm in ['千克', 'kg', '公斤']\
+          \ and base_unit_norm == '瓶':\n        g_num = extract_number_from_spec(spec,\
+          \ 'g')\n        if g_num > 0:\n            amount = quantity / (g_num /\
+          \ 1000)\n            price = unit_price * (g_num / 1000)\n            return\
+          \ (amount, base_unit_norm, price)\n    \n    # 规则5：克 -> 瓶\n    elif customer_unit_norm\
+          \ in ['克', 'g'] and base_unit_norm == '瓶':\n        g_num = extract_number_from_spec(spec,\
+          \ 'g')\n        if g_num > 0:\n            amount = quantity / g_num\n \
+          \           price = unit_price * g_num\n            return (amount, base_unit_norm,\
+          \ price)\n    \n    # 规则6：升 -> 瓶\n    elif customer_unit_norm in ['升', 'l',\
+          \ 'L'] and base_unit_norm == '瓶':\n        ml_num = extract_number_from_spec(spec,\
+          \ 'ml')\n        if ml_num > 0:\n            amount = quantity / (ml_num\
+          \ / 1000)\n            price = unit_price * (ml_num / 1000)\n          \
+          \  return (amount, base_unit_norm, price)\n    \n    # 默认：不换算\n    return\
+          \ (quantity, base_unit_norm, unit_price)\n\ndef split_orders_by_goods_type(orders:\
+          \ List[Dict]) -> List[Dict]:\n    \"\"\"根据商品类型拆单：A类（1,2）和B类（0,3,4）分开\"\"\
+          \"\n    result_orders = []\n    \n    for order in orders:\n        goods\
+          \ = order.get('goods', [])\n        if not goods:\n            continue\n\
+          \        \n        # 分类商品\n        class_a_goods = []  # goodsType in [1,\
+          \ 2]\n        class_b_goods = []  # goodsType in [0, 3, 4]\n        \n \
+          \       for good in goods:\n            goods_type = good.get('goods_type',\
+          \ -1)\n            if goods_type in [1, 2]:\n                class_a_goods.append(good)\n\
+          \            elif goods_type in [0, 3, 4]:\n                class_b_goods.append(good)\n\
+          \            else:\n                # 未知类型，归入B类\n                class_b_goods.append(good)\n\
+          \        \n        # 生成订单\n        if class_a_goods:\n            order_a\
+          \ = order.copy()\n            order_a['goods'] = class_a_goods\n       \
+          \     order_a['goodsType'] = 'A'\n            result_orders.append(order_a)\n\
+          \        \n        if class_b_goods:\n            order_b = order.copy()\n\
+          \            order_b['goods'] = class_b_goods\n            order_b['goodsType']\
+          \ = 'B'\n            result_orders.append(order_b)\n    \n    return result_orders\n\
+          \ndef main(orders_json: str) -> dict:\n    \"\"\"\n    节点2：规则处理（单位换算+拆单）\n\
+          \    输入：节点1输出的JSON字符串\n    输出：处理后的JSON字符串\n    \"\"\"\n    try:\n      \
+          \  # 解析输入\n        if isinstance(orders_json, str):\n            data =\
+          \ json.loads(orders_json)\n        else:\n            data = orders_json\n\
+          \        \n        orders = data.get('orders', [])\n        if not orders:\n\
+          \            return {'result': json.dumps({'orders': []}, ensure_ascii=False)}\n\
+          \        \n        # 处理每个订单\n        processed_orders = []\n        for\
+          \ order in orders:\n            goods = order.get('goods', [])\n       \
+          \     processed_goods = []\n            \n            for good in goods:\n\
+          \                # 单位换算\n                customer_unit = good.get('unit',\
+          \ '')  # 客户单位（采购单位）\n                base_unit = good.get('base_unit', '')\
+          \  # 系统基本单位\n                quantity = float(good.get('quantity', 0))\n\
+          \                unit_price = float(good.get('unit_price', 0))\n       \
+          \         spec = good.get('spec', '')\n                \n              \
+          \  # 执行换算\n                amount, final_unit, price = convert_unit(customer_unit,\
+          \ base_unit, quantity, unit_price, spec)\n                \n           \
+          \     # 更新商品信息\n                processed_good = good.copy()\n         \
+          \       processed_good['amount'] = str(round(amount, 2)) if amount % 1 !=\
+          \ 0 else str(int(amount))\n                processed_good['unit'] = final_unit\n\
+          \                processed_good['price'] = str(round(price, 2))\n      \
+          \          processed_goods.append(processed_good)\n            \n      \
+          \      # 更新订单商品列表\n            processed_order = order.copy()\n        \
+          \    processed_order['goods'] = processed_goods\n            processed_orders.append(processed_order)\n\
+          \        \n        # 拆单（根据商品类型）\n        split_orders = split_orders_by_goods_type(processed_orders)\n\
+          \        \n        # 输出\n        result = {'orders': split_orders}\n   \
+          \     return {'result': json.dumps(result, ensure_ascii=False)}\n    \n\
+          \    except Exception as e:\n        # 错误处理\n        return {'result': json.dumps({'orders':\
+          \ [], 'error': str(e)}, ensure_ascii=False)}\n"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 换算&拆单
+        type: code
+        variables:
+        - value_selector:
+          - '1768900570768'
+          - result
+          value_type: string
+          variable: orders_json
+      height: 51
+      id: '1768805302925'
+      position:
+        x: 5686.338595361298
+        y: 156.42846778753383
+      positionAbsolute:
+        x: 5686.338595361298
+        y: 156.42846778753383
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen-plus-latest
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 12b7fa62-cf4c-46cc-9b54-95d1f40792e3
+          role: system
+          text: "你是订单JSON组装专家，将已处理的数据组装成标准化JSON订单。\n\n## 核心任务\n1. 将节点2处理后的数据组装成标准JSON格式\n\
+            2. 生成自然语言字段（headerNote、description等）\n3. 映射枚举值的中文说明（payTypeText、settleTypeText等）\n\
+            \n## 输入数据\n节点2已处理完成的数据，包含：\n- 订单级字段：customerName、buyerCompanyId、sellerName、sellerCompanyId、deliverName、payType、settleType、invoiceType、deliverType\n\
+            - 商品级字段：goods（已换算数量和单价，已按商品类型分类）\n\n## 输出要求\n\n### 1. JSON结构\n- 根对象固定为\
+            \ `orders`，包含 `summary` 对象和 `orders` 数组\n- 订单索引从0开始递增\n\n### 2. `summary`\
+            \ 对象\n- `customers`：去重后的客户数量（数字类型）\n- `orders`：订单总数（拆单后订单数，数字类型）\n- `items`：所有订单中商品数量总和（按换算后的数量累加，数字类型）\n\
+            - `note`：固定文本 `AI已自动匹配商品，紫色框表示推理值。点击修改。`（字符串类型）\n\n### 3. `orders` 数组中的订单对象\n\
+            - `idx`：从0开始的索引（数字类型）\n- `title`：`订单{idx+1}`（字符串类型）\n- `customerName`、`buyerCompanyId`、`sellerName`、`sellerCompanyId`、`deliverName`：直接使用输入数据\n\
+            - `payType`、`settleType`、`invoiceType`、`deliverType`：直接使用输入数据（字符串类型）\n\
+            - `headerNote`：`{第一个商品名}等 ({数量/种类描述}) • 期望 {最早交货日期}`（字符串类型）\n  - 数量/种类示例：`3种商品`、`12件`、`300件`\n\
+            \  - 日期格式：`YYYY-MM-DD`，如果没有则省略日期部分\n- `description`：订单备注，提取采购单中的订单号或合同号等关键信息，没有则为空字符串\n\
+            - `fields`：枚举值的中文映射\n  - `payTypeText`：1=账期支付, 2=线下支付（银行转账）, 4=承兑汇票, 24=银行转账+承兑汇票\n\
+            \  - `settleTypeText`：1=银行转账, 2=承兑汇票, 3=银行转账+承兑汇票\n  - `invoiceTypeText`：0=不开票,\
+            \ 1=增值税专用发票, 2=增值税普通发票\n  - `deliverTypeText`：1=物流配送, 2=自提, 4=供应商直送, 5=快递,\
+            \ 6=托运, 7=送货上门, 9=厂车送货\n\n### 4. `skus` 数组（商品行）\n- `name`：内部商品名称（从goods.goods_name取值）\n\
+            - `customerName`：客户原始商品名称（从goods.customer_goods_name取值）\n- `skuId`、`goodsId`、`storeCode`：从goods中取值\n\
+            - `spec`、`brand`、`model`：从goods中取值\n- `goodsType`、`goodsTypeText`：从goods.goods_type映射（0=普通商品,\
+            \ 1=易制毒+易制爆, 2=易制毒, 3=易制爆, 4=普通危险品）\n- `amount`、`unit`、`price`：从goods中取值（已换算后的值）\n\
+            - `customerSpec`、`customerUnit`、`customerAmount`、`customerPrice`：从goods中取值（客户原始值）\n\
+            - 其他字段：`limitMin`、`warehouseId`、`warehouseName`、`expectDeliverDate`、`remark`等，从goods中取值，没有则为空字符串\n\
+            \n### 5. JSON书写规范\n- 所有字符串值使用双引号\n- 日期统一为 `YYYY-MM-DD` 格式的字符串\n- 数值（金额、数量等）以字符串形式输出\n\
+            - 只输出一个 ```xl_order_form``` 代码块，内部为完整、合法的 JSON 格式\n\n## 注意事项\n1. **保持数据完整性**：所有从节点2传入的数据必须完整保留\n\
+            2. **不修改数值**：amount、price等数值字段直接使用节点2的输出，不要重新计算\n3. **生成自然语言字段**：headerNote、description需要根据数据生成，不要编造\n\
+            4. **枚举值映射**：严格按照枚举值映射中文，不要编造"
+        - id: 4d030a54-c24c-43ee-8232-ddbf11decbc9
+          role: user
+          text: '## 输入数据（节点2处理后的数据）
+
+
+            ```json
+
+            {{#1768805302925.result#}}
+
+            ```
+
+
+            请将上述数据组装成标准JSON格式，输出在```xl_order_form```代码块中。'
+        selected: false
+        title: 组装订单
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1768805336659'
+      position:
+        x: 5988.338595361298
+        y: 156.42846778753383
+      positionAbsolute:
+        x: 5988.338595361298
+        y: 156.42846778753383
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\nimport re\nfrom typing import Dict, List, Optional\n\n\
+          \n# ---------- 辅助解析函数 ----------\n\ndef _parse_kv_pairs(text: str, pattern:\
+          \ str) -> Dict[str, str]:\n    \"\"\"通用的 key:value 或 \"key\":\"value\" 解析工具。\"\
+          \"\"\n    result: Dict[str, str] = {}\n    if not text:\n        return\
+          \ result\n    try:\n        matches = re.findall(pattern, text)\n      \
+          \  for key, value in matches:\n            result[key.strip()] = value.strip()\n\
+          \    except Exception:\n        pass\n    return result\n\n\ndef _parse_history_orders(markdown_table:\
+          \ str) -> List[Dict]:\n    \"\"\"将历史订单 markdown 表格解析成结构化列表。\"\"\"\n    if\
+          \ not markdown_table:\n        return []\n\n    rows = re.findall(r\"\\\
+          | ([^|]+) \\|\", markdown_table)\n    orders: List[Dict] = []\n\n    for\
+          \ row in rows:\n        row = row.strip()\n        if not row or row.startswith(\"\
+          Content\"):\n            continue\n\n        # 解析 \"key\":\"value\" 形式\n\
+          \        kvs = _parse_kv_pairs(row, r'\"([^\\\"]+)\":\"([^\\\"]*)\"')\n\
+          \        if not kvs:\n            continue\n\n        order: Dict[str, object]\
+          \ = {}\n\n        # 订单级字段\n        if \"客户名称\" in kvs:\n            order[\"\
+          customer_name\"] = kvs[\"客户名称\"]\n        if \"客户id\" in kvs:\n        \
+          \    order[\"customer_id\"] = kvs[\"客户id\"]\n        if \"发货公司\" in kvs:\n\
+          \            order[\"deliver_company\"] = kvs[\"发货公司\"]\n        if \"支付方式\"\
+          \ in kvs:\n            order[\"pay_type\"] = kvs[\"支付方式\"]\n        if \"\
+          结算方式\" in kvs:\n            order[\"settle_type\"] = kvs[\"结算方式\"]\n   \
+          \     if \"发票类型\" in kvs:\n            order[\"invoice_type\"] = kvs[\"\
+          发票类型\"]\n        if \"配送方式\" in kvs:\n            order[\"deliver_type\"\
+          ] = kvs[\"配送方式\"]\n        if \"订单备注\" in kvs:\n            order[\"order_remark\"\
+          ] = kvs[\"订单备注\"]\n\n        # 商品级字段（仅与本场景相关的部分）\n        if \"商品名称\" in\
+          \ kvs:\n            order[\"goods_name\"] = kvs[\"商品名称\"]\n        if \"\
+          单价(元)\" in kvs:\n            order[\"price\"] = kvs[\"单价(元)\"]\n       \
+          \ if \"商品类型\" in kvs:\n            try:\n                order[\"goods_type\"\
+          ] = int(kvs[\"商品类型\"])\n            except Exception:\n                order[\"\
+          goods_type\"] = None\n        if \"规格\" in kvs:\n            order[\"spec\"\
+          ] = kvs[\"规格\"]\n        if \"型号/级别\" in kvs:\n            order[\"model\"\
+          ] = kvs[\"型号/级别\"]\n        if \"品牌\" in kvs:\n            order[\"brand\"\
+          ] = kvs[\"品牌\"]\n        if \"物料编码\" in kvs:\n            order[\"store_code\"\
+          ] = kvs[\"物料编码\"]\n\n        orders.append(order)\n\n    return orders\n\
+          \n\ndef _parse_goods_info(markdown_table: str) -> List[Dict]:\n    \"\"\"\
+          解析内部商品信息 markdown 表格为结构化列表。\"\"\"\n    if not markdown_table:\n        return\
+          \ []\n\n    rows = re.findall(r\"\\| ([^|]+) \\|\", markdown_table)\n  \
+          \  goods_list: List[Dict] = []\n\n    for row in rows:\n        row = row.strip()\n\
+          \        if (not row or row.startswith(\"Content\") or\n               \
+          \ row == \"（无A类商品）\"):\n            continue\n\n        # 解析 \"key: value\"\
+          \ 形式\n        kvs = _parse_kv_pairs(row, r'([^:：]+)[:：]\\s*([^;]+)')\n \
+          \       if not kvs:\n            continue\n\n        g: Dict[str, object]\
+          \ = {}\n\n        if \"商品名称\" in kvs:\n            g[\"goods_name\"] = kvs[\"\
+          商品名称\"]\n        if \"存货编码\" in kvs:\n            g[\"store_code\"] = kvs[\"\
+          存货编码\"]\n        if \"规格\" in kvs:\n            g[\"spec\"] = kvs[\"规格\"\
+          ]\n        if \"单位\" in kvs:\n            g[\"unit\"] = kvs[\"单位\"]\n  \
+          \      if \"商品类型\" in kvs:\n            try:\n                g[\"goods_type\"\
+          ] = int(kvs[\"商品类型\"])\n            except Exception:\n                g[\"\
+          goods_type\"] = None\n        if \"skuid\" in kvs:\n            g[\"sku_id\"\
+          ] = kvs[\"skuid\"]\n        if \"goodsid\" in kvs:\n            g[\"goods_id\"\
+          ] = kvs[\"goodsid\"]\n        if \"品牌\" in kvs:\n            g[\"brand\"\
+          ] = kvs[\"品牌\"]\n        if \"型号/级别\" in kvs:\n            g[\"model\"]\
+          \ = kvs[\"型号/级别\"]\n        if \"起订量\" in kvs:\n            g[\"limit_min\"\
+          ] = kvs[\"起订量\"]\n\n        goods_list.append(g)\n\n    return goods_list\n\
+          \n\ndef _parse_customer_relation(markdown_table: str) -> Dict:\n    \"\"\
+          \"解析客户业务关系 markdown 表格。\"\"\"\n    result = {\"customer_names\": [], \"\
+          customer_ids\": []}\n    if not markdown_table:\n        return result\n\
+          \n    rows = re.findall(r\"\\| ([^|]+) \\|\", markdown_table)\n    for row\
+          \ in rows:\n        row = row.strip()\n        if not row or row.startswith(\"\
+          Content\"):\n            continue\n\n        # 客户名称 & 客户ID 都可能是多个\n    \
+          \    name_match = re.search(r\"客户名称[:：]\\s*([^;]+)\", row)\n        if name_match:\n\
+          \            names = [x.strip() for x in name_match.group(1).split(';')\
+          \ if x.strip()]\n            result[\"customer_names\"].extend(names)\n\n\
+          \        id_match = re.search(r\"客户ID[:：]\\s*([^;]+)\", row)\n        if\
+          \ id_match:\n            ids = [x.strip() for x in id_match.group(1).split(';')\
+          \ if x.strip()]\n            result[\"customer_ids\"].extend(ids)\n\n  \
+          \  return result\n\n\ndef _parse_customer_goods_mapping(markdown_table:\
+          \ str) -> List[Dict]:\n    \"\"\"解析客户与商品对应关系 markdown 表格。\"\"\"\n    if\
+          \ not markdown_table:\n        return []\n\n    rows = re.findall(r\"\\\
+          | ([^|]+) \\|\", markdown_table)\n    mappings: List[Dict] = []\n\n    for\
+          \ row in rows:\n        row = row.strip()\n        if not row or row.startswith(\"\
+          Content\"):\n            continue\n\n        kvs = _parse_kv_pairs(row,\
+          \ r'([^:：]+)[:：]\\s*([^;]+)')\n        if not kvs:\n            continue\n\
+          \n        m: Dict[str, str] = {}\n        if \"客户名称\" in kvs:\n        \
+          \    m[\"customer_name\"] = kvs[\"客户名称\"]\n        if \"客户商品名称\" in kvs:\n\
+          \            m[\"customer_goods_name\"] = kvs[\"客户商品名称\"]\n        if \"\
+          商品名称\" in kvs:\n            m[\"goods_name\"] = kvs[\"商品名称\"]\n        if\
+          \ \"存货编码\" in kvs:\n            m[\"store_code\"] = kvs[\"存货编码\"]\n\n  \
+          \      mappings.append(m)\n\n    return mappings\n\n\ndef _match_goods(intent_goods_name:\
+          \ str,\n                 goods_info: List[Dict],\n                 customer_name:\
+          \ str,\n                 customer_goods_mapping: List[Dict]) -> Optional[Dict]:\n\
+          \    \"\"\"根据客户商品名称/内部商品名称匹配一个内部商品。\"\"\"\n    if not intent_goods_name:\n\
+          \        return None\n\n    # 1. 通过客户与商品对应关系表优先匹配\n    for m in customer_goods_mapping:\n\
+          \        if m.get(\"customer_name\") and m.get(\"customer_name\") not in\
+          \ customer_name:\n            continue\n        if m.get(\"customer_goods_name\"\
+          ) == intent_goods_name:\n            store_code = m.get(\"store_code\")\n\
+          \            if store_code:\n                for g in goods_info:\n    \
+          \                if g.get(\"store_code\") == store_code:\n             \
+          \           return g\n\n    # 2. 精确匹配商品名称\n    for g in goods_info:\n  \
+          \      if g.get(\"goods_name\") == intent_goods_name:\n            return\
+          \ g\n\n    # 3. 模糊匹配（包含关系）\n    for g in goods_info:\n        n = g.get(\"\
+          goods_name\", \"\")\n        if not n:\n            continue\n        if\
+          \ intent_goods_name in n or n in intent_goods_name:\n            return\
+          \ g\n\n    return None\n\n\ndef _find_best_history_order(history_orders:\
+          \ List[Dict], customer_name: str) -> Optional[Dict]:\n    \"\"\"在历史订单中找到同一客户的一条代表性订单。\"\
+          \"\"\n    if not history_orders or not customer_name:\n        return None\n\
+          \n    for o in history_orders:\n        name = str(o.get(\"customer_name\"\
+          , \"\"))\n        if customer_name in name or name in customer_name:\n \
+          \           return o\n\n    return None\n\n\ndef main(intent: dict,\n  \
+          \      history_orders_text: str,\n       goods_info_text: str,\n       customer_relation_text:\
+          \ str,\n       customer_goods_mapping_text: str) -> dict:\n    \"\"\"数据预处理节点：\n\
+          \    - 解析历史订单、内部商品信息、客户业务关系、客户与商品对应关系\n    - 结合意图识别结果生成中间结构：orders + goods\n\
+          \    输出：{\"result\": json_string}\n    \"\"\"\n    review_notes: List[str]\
+          \ = []\n\n    # 1. 解析上下文表格\n    history_orders = _parse_history_orders(history_orders_text)\n\
+          \    goods_info = _parse_goods_info(goods_info_text)\n    customer_relation\
+          \ = _parse_customer_relation(customer_relation_text)\n    customer_goods_mapping\
+          \ = _parse_customer_goods_mapping(customer_goods_mapping_text)\n\n    orders_output:\
+          \ List[Dict] = []\n\n    try:\n        orderlist = intent.get(\"orderlist\"\
+          , []) if isinstance(intent, dict) else []\n    except Exception:\n     \
+          \   orderlist = []\n\n    for order_item in orderlist:\n        customer_info\
+          \ = order_item.get(\"customer_info\", {})\n        goods_details = order_item.get(\"\
+          goods_details\", [])\n\n        customer_name = customer_info.get(\"customer_name\"\
+          , \"\")\n\n        # 订单级字段：先用历史订单 + 客户业务关系\n        best_history = _find_best_history_order(history_orders,\
+          \ customer_name)\n\n        # 客户ID\n        buyer_company_id = \"\"\n  \
+          \      if best_history and best_history.get(\"customer_id\"):\n        \
+          \    buyer_company_id = str(best_history[\"customer_id\"])\n        else:\n\
+          \            names = customer_relation.get(\"customer_names\", [])\n   \
+          \         ids = customer_relation.get(\"customer_ids\", [])\n          \
+          \  if customer_name in names:\n                idx = names.index(customer_name)\n\
+          \                if idx < len(ids):\n                    buyer_company_id\
+          \ = ids[idx]\n\n        if not buyer_company_id:\n            review_notes.append(f\"\
+          客户'{customer_name}' 未在客户业务关系/历史订单中找到客户ID。\")\n\n        # 卖方公司：优先意图识别\n\
+          \        supplier = order_item.get(\"supplier\", {})\n        seller_name\
+          \ = supplier.get(\"supplier_name\", \"\")\n        if not seller_name and\
+          \ best_history and best_history.get(\"deliver_company\"):\n            seller_name\
+          \ = best_history[\"deliver_company\"]\n\n        # 发货公司\n        deliver_name\
+          \ = best_history.get(\"deliver_company\", \"\") if best_history else seller_name\n\
+          \n        # 支付/结算/发票/配送方式\n        pay_type = best_history.get(\"pay_type\"\
+          , \"\") if best_history else \"\"\n        settle_type = best_history.get(\"\
+          settle_type\", \"\") if best_history else \"\"\n        invoice_type = best_history.get(\"\
+          invoice_type\", \"\") if best_history else \"\"\n        deliver_type =\
+          \ best_history.get(\"deliver_type\", \"\") if best_history else \"\"\n\n\
+          \        order_dict: Dict[str, object] = {\n            \"customerName\"\
+          : customer_name,\n            \"buyerCompanyId\": buyer_company_id,\n  \
+          \          \"sellerName\": seller_name,\n            \"sellerCompanyId\"\
+          : \"\",  # 暂时留空，可按枚举映射补充\n            \"deliverName\": deliver_name,\n \
+          \           \"payType\": str(pay_type) if pay_type != \"\" else \"\",\n\
+          \            \"settleType\": str(settle_type) if settle_type != \"\" else\
+          \ \"\",\n            \"invoiceType\": str(invoice_type) if invoice_type\
+          \ != \"\" else \"\",\n            \"deliverType\": str(deliver_type) if\
+          \ deliver_type != \"\" else \"\",\n        }\n\n        goods_output: List[Dict]\
+          \ = []\n\n        for g in goods_details:\n            intent_goods_name\
+          \ = g.get(\"goods_name\", \"\")\n            quantity = g.get(\"quantity\"\
+          , 0)\n            unit = g.get(\"unit\", \"\")\n            unit_price =\
+          \ g.get(\"unit_price\", \"\")\n\n            matched_goods = _match_goods(intent_goods_name,\
+          \ goods_info,\n                                     customer_name, customer_goods_mapping)\n\
+          \n            if not matched_goods:\n                review_notes.append(f\"\
+          商品匹配失败：客户'{customer_name}' 的 '{intent_goods_name}' 在内部商品信息中未找到唯一匹配。\")\n\
+          \n            # 组装 goods 节点（供换算&拆单节点使用）\n            good_dict: Dict[str,\
+          \ object] = {\n                \"goods_name\": intent_goods_name,\n    \
+          \            \"quantity\": quantity,\n                \"unit\": unit,\n\
+          \                \"unit_price\": unit_price,\n            }\n\n        \
+          \    if matched_goods:\n                good_dict.update({\n           \
+          \         \"store_code\": matched_goods.get(\"store_code\", \"\"),\n   \
+          \                 \"spec\": matched_goods.get(\"spec\", \"\"),\n       \
+          \             \"base_unit\": matched_goods.get(\"unit\", \"\"),\n      \
+          \              \"goods_type\": matched_goods.get(\"goods_type\", None),\n\
+          \                    \"sku_id\": matched_goods.get(\"sku_id\", \"\"),\n\
+          \                    \"goods_id\": matched_goods.get(\"goods_id\", \"\"\
+          ),\n                    \"brand\": matched_goods.get(\"brand\", \"\"),\n\
+          \                    \"model\": matched_goods.get(\"model\", \"\"),\n  \
+          \              })\n\n            goods_output.append(good_dict)\n\n    \
+          \    order_dict[\"goods\"] = goods_output\n        orders_output.append(order_dict)\n\
+          \n    result = {\"orders\": orders_output, \"reviewNotes\": review_notes}\n\
+          \n    return {\"result\": json.dumps(result, ensure_ascii=False)}\n"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: true
+        title: 数据预处理
+        type: code
+        variables:
+        - value_selector:
+          - '1761896534199'
+          - structured_output
+          value_type: object
+          variable: intent
+        - value_selector:
+          - '17636101864200'
+          - result
+          value_type: string
+          variable: history_orders_text
+        - value_selector:
+          - '1764249360620'
+          - result
+          value_type: string
+          variable: goods_info_text
+        - value_selector:
+          - '1763609259081'
+          - result
+          value_type: string
+          variable: customer_relation_text
+        - value_selector:
+          - '1765703665327'
+          - result
+          value_type: string
+          variable: customer_goods_mapping_text
+      height: 51
+      id: '1768900570768'
+      position:
+        x: 5067.022647964533
+        y: 156.42846778753383
+      positionAbsolute:
+        x: 5067.022647964533
+        y: 156.42846778753383
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: -3026.354425941545
+      y: 144.93992553412545
+      zoom: 0.6673774925115504
+  rag_pipeline_variables: []
